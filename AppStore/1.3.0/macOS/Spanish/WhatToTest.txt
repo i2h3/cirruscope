@@ -1,0 +1,27 @@
+ACTUALIZA PRIMERO
+
+Instálala sobre la 1.2.1 con la sesión iniciada. Deberías seguir con la sesión iniciada y conservar tus atajos de teclado y tus ajustes de apariencia.
+
+NOVEDADES
+
+- Busca en la página actual con ⌘F en el panel de búsqueda flotante del Mac y recorre las coincidencias con ⌘G y ⇧⌘G. Repite ⌘F cuando la búsqueda propia de una app tenga el foco para abrir la búsqueda de esa app, y usa ⌘K para abrir la búsqueda del encabezado de Nextcloud, incluso cuando un campo de texto de la página tenga el foco (⌘K desde Nextcloud 35).
+- Tu nombre y tu foto de perfil de Nextcloud en Ajustes… > General.
+- Las notificaciones de Nextcloud mostradas sin ninguna ventana abierta ahora se agrupan según la app de Nextcloud de la que proceden; al descartarlas en Nextcloud, se retiran del Centro de notificaciones.
+- “Valorar Cirruscope…” en el menú Ayuda.
+
+CORRECCIONES
+
+- macOS ya no se niega a abrir una app descargada en Cirruscope.
+- El menú contextual de un enlace ya no ofrece “Abrir enlace” ni “Descargar archivo enlazado”, y el de una página ya no ofrece “Atrás”, “Adelante” ni “Recargar”.
+- El globo del Dock y las notificaciones de Nextcloud ya aparecen nada más iniciar sesión.
+- El panel lateral de la app ya no llega hasta el borde superior de la ventana cuando el visor de Nextcloud se abre con el panel lateral abierto.
+
+REVISA TAMBIÉN
+
+- El inicio y el cierre de sesión, también en una dirección donde no hay ningún servidor.
+- Las descargas (Ventana > Descargas), incluida la apertura de una app descargada.
+- Las notificaciones en el Centro de notificaciones y en el icono del Dock, también en un servidor que recibe muchas.
+- El panel lateral y el visor de Nextcloud: abre un archivo con el panel lateral abierto.
+- ⌘F y ⌘K en diferentes apps de Nextcloud, tanto en Nextcloud 35 o posterior como en versiones anteriores.
+
+¡Tus comentarios a través de TestFlight son bienvenidos! Indica la versión de tu servidor Nextcloud.

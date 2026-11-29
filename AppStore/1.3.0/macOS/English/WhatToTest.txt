@@ -1,0 +1,27 @@
+UPGRADE FIRST
+
+Install over a signed-in 1.2.1. You should stay signed in, with your keyboard shortcuts and appearance settings intact.
+
+NEW
+
+- Search the current page with ⌘F in the Mac's own floating find panel and step through the matches with ⌘G and ⇧⌘G. Press ⌘F again while an app's own search has focus to open that app's search, and ⌘K for the search in the Nextcloud header, even while a text field in the page has focus (⌘K from Nextcloud 35 on).
+- Your Nextcloud name and profile picture in Settings… > General.
+- Nextcloud notifications shown while no window is open are now grouped by the Nextcloud app they come from, and dismissing one in Nextcloud removes it from Notification Center.
+- “Rate Cirruscope…” in the Help menu.
+
+FIXED
+
+- macOS no longer refuses to open an app downloaded in Cirruscope.
+- A link's context menu no longer offers “Open Link” and “Download Linked File”, and a page's no longer “Back”, “Forward” and “Reload”.
+- The Dock badge and Nextcloud notifications now appear right after you sign in.
+- The app sidebar no longer slides to the top of the window when the Nextcloud viewer opens with the sidebar shown.
+
+PLEASE ALSO CHECK
+
+- Signing in and out, also with an address that has no server behind it.
+- Downloads (Window > Downloads), including opening a downloaded app.
+- Notifications in Notification Center and on the Dock icon, also on a server with many notifications.
+- The sidebar and the Nextcloud viewer: open a file while the sidebar is shown.
+- ⌘F and ⌘K in different Nextcloud apps, on Nextcloud 35 or newer as well as on older versions.
+
+Feedback via TestFlight welcome! Please mention your Nextcloud server version.
