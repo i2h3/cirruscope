@@ -83,7 +83,8 @@ Domain names match the ones `Core/` uses, except that the suites over `Core/Remo
 ### `iOSTests/`
 
 - `Notifications/`: `NotificationRefreshTaskConfigurationTests` (reads the built property list to confirm the background refresh is configured the way the system requires, since SwiftUI's `.backgroundTask(_:)` does not pass on whether `BGTaskScheduler` accepted the identifier).
-- `WebView/`: `WebPageInsetsTests` (the value type turning a SwiftUI measurement into the call publishing it into the page) and `SafariUserAgentTests`, with `SafariUserAgentProbe`.
+- `Settings/`: `AppResetTests` (the system Settings pane's reset switch being honored once, on the next activation, and flipped back before the reset runs).
+- `WebView/`: `WebPageInsetsTests` (the value type turning a SwiftUI measurement into the call publishing it into the page), `NavigationFailureTests` (which failed navigations are the user's to see and which address a retry reloads) and `SafariUserAgentTests`, with `SafariUserAgentProbe`.
 - Everything shared the target runs comes from `Tests/`.
 
 ### Probes and oracles

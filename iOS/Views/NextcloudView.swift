@@ -33,10 +33,6 @@ struct NextcloudView: View {
     @State
     private var page: WebPage
 
-    /// Carries what the loaded page reports about its app-navigation toggle, which is what decides whether the toolbar control is on screen and how it renders.
-    @State
-    private var appNavigation: AppNavigationBridge
-
     /// Carries what the loaded page reports about its notifications menu: which selector found it, and whether its panel is open.
     ///
     /// Nothing on screen is gated on it. It is here so a selector that no longer matches shows up in the log, and so a panel that has just closed can prompt a fresh reading of the unread count.
@@ -66,6 +62,10 @@ struct NextcloudView: View {
     /// Whether a terminated web content process may be answered with a reload at once, which it may from the moment this window comes to the front until it has reloaded once or gone to the background.
     @State
     private var mayReloadAfterTermination = false
+
+    /// The address a failed navigation was loading, while `FailedNavigationView` is shown over the web view; `nil` when no failure is up.
+    @State
+    private var failedNavigation: URL?
 
     /// Records this screen's activity under the `NextcloudView` category.
     private static let logger = Logger(for: NextcloudView.self)
@@ -99,7 +99,6 @@ struct NextcloudView: View {
 
     init() {
         var configuration = WebPage.Configuration()
-        let appNavigation = AppNavigationBridge()
         let notificationsPanel = NotificationsPanelBridge()
         let navigationDecider = NextcloudNavigationDecider()
 
@@ -113,10 +112,9 @@ struct NextcloudView: View {
         configuration.deviceSensorAuthorization = Self.deviceSensorAuthorization
         configuration.mediaPlaybackBehavior = .allowsInlinePlayback
 
-        // The handlers have to be on the configuration before the page is built: `WebPage.Configuration` is a struct
+        // The handler has to be on the configuration before the page is built: `WebPage.Configuration` is a struct
         // the page copies at initialization, so one registered afterwards would never reach it. User scripts are not
         // installed here at all — they are installed from the first measurement, which does not exist yet.
-        configuration.userContentController.add(appNavigation, name: AppNavigationBridge.messageName)
         configuration.userContentController.add(notificationsPanel, name: NotificationsPanelBridge.messageName)
 
         // The decider is passed by value and held by the page from here on, which is why it is a reference type: the
@@ -127,145 +125,59 @@ struct NextcloudView: View {
         navigationDecider.page = page
 
         _page = State(initialValue: page)
-        _appNavigation = State(initialValue: appNavigation)
         _notificationsPanel = State(initialValue: notificationsPanel)
         _navigationDecider = State(initialValue: navigationDecider)
         _userContentController = State(initialValue: configuration.userContentController)
     }
 
     var body: some View {
-        NavigationStack {
-            // The web view ignores the safe area so the page paints to the bezel, which leaves it no insets of its own
-            // to report. This reader is the sibling that still respects the safe area, and sits at the one place whose
-            // insets are the whole of what covers the page: the device's own, plus the navigation bar above it.
-            GeometryReader { proxy in
-                WebView(page)
-                    // `.container` rather than the default of every region: the bare `ignoresSafeArea()` would ignore
-                    // the keyboard too, and a focused field in Talk or Text would then sit behind it.
-                    .ignoresSafeArea(.container, edges: .all)
-                    .webViewMagnificationGestures(.disabled)
-                    .webViewBackForwardNavigationGestures(.disabled)
-                    // The system find navigator, which searches and highlights in the page itself; presented from the account menu's Find item and, on iPad, the menu bar's ⌘F.
-                    .findNavigator(isPresented: $findNavigator.isPresented)
-                    .onChange(of: measurement(in: proxy), initial: true) { _, measurement in
-                        apply(measurement)
-                    }
-                    // Over the web view rather than over the `NavigationStack`, so the toolbar above it stays live
-                    // while the cover is up: a request that never finishes leaves it up indefinitely, and the way
-                    // out of that is the app menu or the account menu. It also takes the web view's own frame,
-                    // which is the whole screen — the safe area is ignored just above, so there is no inset here
-                    // to leave a strip of blank page showing under the navigation bar or along the bottom edge.
-                    //
-                    // `isLoading` is WebKit's own answer and the condition is deliberately nothing more. Extending
-                    // it to also catch the frame or two between this screen appearing and its first request going
-                    // out would trade a flicker nobody sees for a cover that can fail to lift: a load that never
-                    // commits leaves `page.url` at `nil` for good, so a condition resting on that would sit over
-                    // the failure. What is here clears itself for a failed and a cancelled load alike.
-                    //
-                    // It follows that this covers document loads only, which is the whole of what empties the
-                    // view. Nextcloud's own navigation inside an app — opening a folder in Files, changing
-                    // conversation in Talk — is a history entry rather than a request, so nothing goes blank there
-                    // and there is nothing to cover.
-                    .overlay {
+        // The web view ignores the safe area so the page paints to the bezel, which leaves it no insets of its own
+        // to report. This reader is the sibling that still respects the safe area, and sits at the one place whose
+        // insets are the whole of what covers the page: the device's own.
+        GeometryReader { proxy in
+            WebView(page)
+                // `.container` rather than the default of every region: the bare `ignoresSafeArea()` would ignore
+                // the keyboard too, and a focused field in Talk or Text would then sit behind it.
+                .ignoresSafeArea(.container, edges: .all)
+                .webViewMagnificationGestures(.disabled)
+                .webViewBackForwardNavigationGestures(.disabled)
+                // The system find navigator, which searches and highlights in the page itself; presented from the Find command's ⌘F, which an iPad reaches from its menu bar and an iPhone only through a hardware keyboard.
+                .findNavigator(isPresented: $findNavigator.isPresented)
+                .onChange(of: measurement(in: proxy), initial: true) { _, measurement in
+                    apply(measurement)
+                }
+                // Over the web view, so the cover takes its whole frame — which is the whole screen, the safe
+                // area being ignored just above, so no strip of blank page shows along any edge.
+                //
+                // `isLoading` is WebKit's own answer and the condition is deliberately nothing more. Extending
+                // it to also catch the frame or two between this screen appearing and its first request going
+                // out would trade a flicker nobody sees for a cover that can fail to lift: a load that never
+                // commits leaves `page.url` at `nil` for good, so a condition resting on that would sit over
+                // the failure. What is here clears itself for a failed and a cancelled load alike.
+                //
+                // It follows that this covers document loads only, which is the whole of what empties the
+                // view. Nextcloud's own navigation inside an app — opening a folder in Files, changing
+                // conversation in Talk — is a history entry rather than a request, so nothing goes blank there
+                // and there is nothing to cover.
+                .overlay {
+                    if page.isLoading {
                         LoadingOverlay(isLoading: page.isLoading)
+                    } else {
+                        if failedNavigation != nil {
+                            FailedNavigationView(onRetry: retryFailedNavigation)
+                        }
                     }
+                }
+        }
+        .onChange(of: notificationsPanel.isOpen) { wasOpen, isOpen in
+            // A panel that has just closed is a panel notifications may just have been dismissed from. A server
+            // without push would otherwise leave the count, and what Notification Center lists, arguing with what
+            // the user has just read until the monitor's next poll.
+            guard wasOpen, isOpen == false else {
+                return
             }
-            .toolbar {
-                // Not every Nextcloud app offers an app navigation, so the control leaves the toolbar rather
-                // than greying out. `ToolbarContent.hidden(_:)` would say that more directly but is macOS-only —
-                // it belongs to toolbar customization, which iOS has no equivalent of — so the item is built
-                // conditionally instead.
-                if appNavigation.isAvailable {
-                    // A `Toggle` rather than a `Button` so the toolbar renders its on state as the selected
-                    // glass background: `sidebar.left` has no filled variant to swap to, so reflecting the state
-                    // through the symbol would have been a silent no-op. The setter ignores its argument and
-                    // only asks the page to toggle — `isExpanded` then follows what the page actually did,
-                    // rather than what the tap assumed it would do.
-                    ToolbarItem(placement: .navigation) {
-                        Toggle(isOn: Binding(get: { appNavigation.isExpanded }, set: { _ in toggleAppNavigation() })) {
-                            Label("App Navigation", systemImage: "sidebar.left")
-                        }
-                        .toggleStyle(.button)
-                    }
-                }
 
-                ToolbarTitleMenu {
-                    ServerAppMenuItems { app in
-                        navigateToApp(app)
-                    }
-                }
-
-                ToolbarItem(placement: .primaryAction) {
-                    Menu {
-                        // Offered whether or not anything is unread, so the panel is always one tap away and the
-                        // menu's items keep their places; the menu's badge is what says whether anything is waiting.
-                        Button {
-                            openNotificationsPanel()
-                        } label: {
-                            Label("Notifications", systemImage: "bell.badge.fill")
-                        }
-
-                        Divider()
-
-                        Button {
-                            findNavigator.isPresented = true
-                        } label: {
-                            Label("Find in Page", systemImage: "magnifyingglass")
-                        }
-
-                        Divider()
-
-                        Button {
-                            navigate(to: ["settings", "user"])
-                        } label: {
-                            Label("Settings", systemImage: "gear")
-                        }
-
-                        Link(destination: InfoPlist.appStoreReview) {
-                            Label("Rate Cirruscope", systemImage: "star")
-                        }
-
-                        Divider()
-
-                        Button {
-                            store.logout()
-                        } label: {
-                            Label("Logout", systemImage: "iphone.and.arrow.forward.outward")
-                        }
-                    } label: {
-                        if let photo = store.accountPhoto {
-                            // A bare image rather than a `Label`, which the bar would draw as a symbol-sized image  inside its padded glass, at the photograph's own proportions.
-                            Image(photo, scale: 1, label: Text("Account"))
-                                .renderingMode(.original)
-                                .resizable()
-                                .scaledToFill()
-                                // The size the bar draws its glass buttons at, which no API publishes.
-                                .frame(width: 44, height: 44)
-                                .clipShape(.circle)
-                        } else {
-                            Label("Account", systemImage: "person.fill")
-                        }
-                    }
-                    // `badge(_:)` draws nothing at all for a count of zero, so what this needs is the value itself
-                    // rather than a branch around it.
-                    .badge(store.unreadNotificationCount)
-                }
-                // Only for a photograph, which fills the glass circle edge to edge; the symbol keeps the margins that
-                // make its circle as large as its neighbours'.
-                .contentMarginsRemoved(store.accountPhoto != nil)
-            }
-            .navigationTitle(navigationTitle)
-            .navigationBarTitleDisplayMode(.inline)
-            .onChange(of: notificationsPanel.isOpen) { wasOpen, isOpen in
-                // A panel that has just closed is a panel notifications may just have been dismissed from. A server
-                // without push would otherwise leave the count, and what Notification Center lists, arguing with what
-                // the user has just read until the monitor's next poll.
-                guard wasOpen, isOpen == false else {
-                    return
-                }
-
-                store.refreshUnreadNotifications()
-            }
+            store.refreshUnreadNotifications()
         }
         .task(id: insets) {
             // Above the guards, and deliberately: this task's first run is the one with no measurement yet, and it
@@ -365,19 +277,6 @@ struct NextcloudView: View {
         .focusedSceneValue(findNavigator)
     }
 
-    /// What the navigation bar is titled with: the name of the Nextcloud app on screen, or the page's own title where the app cannot be told.
-    private var navigationTitle: String {
-        guard let url = page.url ?? page.backForwardList.currentItem?.url else {
-            return PageTitle.withoutSiteName(page.title)
-        }
-
-        guard let app = store.app(for: url) else {
-            return PageTitle.withoutSiteName(page.title)
-        }
-
-        return app.name
-    }
-
     /// Reads how much of the web view the app's own interface covers out of a layout that still respects the safe area.
     ///
     /// The reader is inset by exactly what covers the page, so its own insets are the measurement. It reports a width of zero until the view has actually been laid out, and that pass is not a measurement: adopting it would release the first load against insets of zero, so the page would parse uninset and be corrected a frame later.
@@ -421,10 +320,6 @@ struct NextcloudView: View {
 
         if let script = iOSScript.safeAreaInsets.source {
             userContentController.addUserScript(WKUserScript(source: "\(script)\n\(measurement.invocation(of: Self.safeAreaInsetsEntryPoint))", injectionTime: .atDocumentStart, forMainFrameOnly: false))
-        }
-
-        if let source = Script.sidebarToggleState.source {
-            userContentController.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentEnd, forMainFrameOnly: false))
         }
 
         if let source = iOSScript.notificationsPanelState.source {
@@ -472,12 +367,16 @@ struct NextcloudView: View {
         }
     }
 
-    /// Follows this screen's navigations for as long as it is on display: publishing the current measurement again each time a new document commits, reporting the language each finished page was rendered in, and reloading the page once its web content process has been terminated.
+    /// Follows this screen's navigations for as long as it is on display: publishing the current measurement again each time a new document commits, reporting the language each finished page was rendered in, showing `FailedNavigationView` when a navigation fails, and reloading the page once its web content process has been terminated.
     private func followNavigations() async {
         while Task.isCancelled == false {
             do {
                 for try await event in page.navigations {
                     switch event {
+                        case .startedProvisionalNavigation:
+                            // A navigation that gets under way — the retry, or one the app's menus started — lifts the failure cover.
+                            failedNavigation = nil
+
                         case .committed:
                             publishInsets()
 
@@ -490,6 +389,14 @@ struct NextcloudView: View {
                 }
 
                 return
+            } catch let WebPage.NavigationError.failedProvisionalNavigation(error) {
+                // The throw ends the sequence, so the loop resubscribes below and keeps following. A failure the app's own decisions caused — a cancelled sign-in redirect — is not the user's to see.
+                if NavigationFailure.isPresentable(error) {
+                    Self.logger.error("Navigation failed: \(error.localizedDescription)")
+                    failedNavigation = NavigationFailure.retryURL(for: error) ?? page.url ?? page.backForwardList.currentItem?.url
+                } else {
+                    Self.logger.debug("A navigation the app's own decisions cancelled failed provisionally; not showing a failure")
+                }
             } catch WebPage.NavigationError.webContentProcessTerminated {
                 guard mayReloadAfterTermination else {
                     Self.logger.notice("The web content process was terminated while the window was in the background or had already reloaded since it came to the front; leaving the page until it next does")
@@ -537,34 +444,23 @@ struct NextcloudView: View {
         page.load(item)
     }
 
-    /// Ask the page to show or hide Nextcloud's app navigation, by clicking the toggle the web interface offers.
-    private func toggleAppNavigation() {
-        guard let source = Script.sidebarToggle.source else {
+    /// Re-issues the navigation the failure cover was shown for, falling back to the page's own history and then the server's front page, and lifts the cover so the loading overlay takes over until the load succeeds or fails again.
+    private func retryFailedNavigation() {
+        let target = failedNavigation ?? page.url ?? page.backForwardList.currentItem?.url
+        failedNavigation = nil
+
+        guard let account = store.account else {
+            Self.logger.notice("Not retrying the failed navigation, as no account is configured")
             return
         }
 
-        Task {
-            do {
-                _ = try await page.callJavaScript(source)
-            } catch {
-                Self.logger.error("Could not toggle the app navigation: \(error.localizedDescription)")
-            }
-        }
-    }
-
-    /// Ask the page to open Nextcloud's own notifications panel, by clicking the bell the web interface offers in its header.
-    private func openNotificationsPanel() {
-        guard let source = iOSScript.notificationsPanel.source else {
+        guard let target, let sameOrigin = SameOriginURL(path: target.absoluteString, relativeTo: account.server) else {
+            Self.logger.notice("Retrying the failed navigation with the server's front page")
+            page.load(account.authenticatedRequest(for: account.server))
             return
         }
 
-        Task {
-            do {
-                _ = try await page.callJavaScript(source)
-            } catch {
-                Self.logger.error("Could not open the notifications panel: \(error.localizedDescription)")
-            }
-        }
+        load(sameOrigin)
     }
 
     /// Load one server app into the web view.
@@ -592,20 +488,6 @@ struct NextcloudView: View {
         }
     }
 
-    /// Load one of the connected server's own pages into the web view, named by the path components it lives at.
-    private func navigate(to components: [String]) {
-        guard let account = store.account else {
-            return
-        }
-
-        guard let target = SameOriginURL(components: components, relativeTo: account.server) else {
-            Self.logger.error("The path \(components.joined(separator: "/")) does not resolve on the connected server; refusing to open it")
-            return
-        }
-
-        load(target)
-    }
-
     /// Load one address on the connected server into the web view, signed in as the account.
     private func load(_ target: SameOriginURL) {
         guard let account = store.account else {
@@ -619,11 +501,4 @@ struct NextcloudView: View {
 
         page.load(account.authenticatedRequest(for: proven.url))
     }
-}
-
-// No account, deliberately: with one, the first measurement would load the page from its server and refresh the app
-// list into the real store. The title menu's items are previewed on their own in `ServerAppMenuItems.swift` instead.
-#Preview {
-    NextcloudView()
-        .environment(Store())
 }

@@ -278,7 +278,7 @@ struct ServerAddressView: View {
                     store.startNotificationMonitor()
 
                     // There was nothing to fetch for a moment ago and now there is.
-                    NotificationRefreshTask.submitRequest(reason: "sign-in")
+                    await NotificationRefreshTask.submitRequest(reason: "sign-in")
             }
         } catch CirruscopeError.loginCancelled {
             Self.logger.notice("Sign-in cancelled by the user")
