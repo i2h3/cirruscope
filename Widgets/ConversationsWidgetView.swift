@@ -6,7 +6,7 @@ import WidgetKit
 
 /// `ConversationsWidgetView` is the whole widget: a header, and whatever the entry says belongs under it.
 ///
-/// It mirrors `ActivityWidgetView` — how a family maps onto the design's cards, how many rows fit, which scale they are drawn at, which of them trail the time — and differs only in what a row is: one line naming the conversation, where the activity row names a file and its folder.
+/// It mirrors `ActivityWidgetView` — how a family maps onto the design's cards, how many rows fit, which scale they are drawn at, which of them trail the time — and differs only in what a row is: a conversation's name with its last message beneath it, where the activity row names a file and its folder.
 struct ConversationsWidgetView: View {
     /// `entry` is what to draw.
     let entry: ConversationsEntry
@@ -101,7 +101,7 @@ struct ConversationsWidgetView: View {
                 )
 
             case .redacted:
-                ActivityRedactedView(rowCount: rowCount, showsSubtitle: false, style: style)
+                ActivityRedactedView(rowCount: rowCount, showsSubtitle: true, style: style)
         }
     }
 

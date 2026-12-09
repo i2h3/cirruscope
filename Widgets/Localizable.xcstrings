@@ -37,7 +37,7 @@
       }
     },
     "%lld unread messages" : {
-      "comment" : "Read aloud by VoiceOver after a conversation's name, counting the messages unread in it, which the widget draws as a number on the avatar's badge and writes no word for. The placeholder is the count.",
+      "comment" : "Read aloud by VoiceOver after a conversation's name, counting the messages unread in it, which the widget draws as a number on the avatar's badge and writes no word for.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -141,7 +141,7 @@
       }
     },
     "Can't reach server · shown %@" : {
-      "comment" : "Footnote on the widget when the server could not be reached, so the activity shown is older than it should be. The placeholder is how long ago it was read.",
+      "comment" : "Footnote on the widget when the server could not be reached, so the activity shown is older than it should be. The placeholder is how long ago it was read.\nFootnote on the widget when the server could not be reached, so the list shown is older than it should be. The placeholder is how long ago it was read.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -324,52 +324,6 @@
         }
       }
     },
-    "Talk conversations you join will show up here." : {
-      "comment" : "The sentence beneath the conversations widget's “No conversations yet” headline.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Talk-Unterhaltungen, denen du beitrittst, erscheinen hier."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las conversaciones de Talk a las que te unas aparecerán aquí."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les conversations Talk que tu rejoins apparaîtront ici."
-          }
-        }
-      }
-    },
-    "Talk unavailable" : {
-      "comment" : "Headline on the conversations widget when the server's Talk app is switched off, so there is nothing for it to list.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Talk nicht verfügbar"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Talk no disponible"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Talk indisponible"
-          }
-        }
-      }
-    },
     "Not signed in" : {
       "comment" : "Headline on the widget when no Nextcloud account has been added yet.",
       "localizations" : {
@@ -504,6 +458,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Obsolète"
+          }
+        }
+      }
+    },
+    "Talk conversations you join will show up here." : {
+      "comment" : "The sentence beneath the conversations widget's “No conversations yet” headline.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Talk-Unterhaltungen, denen du beitrittst, erscheinen hier."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las conversaciones de Talk a las que te unas aparecerán aquí."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les conversations Talk que tu rejoins apparaîtront ici."
+          }
+        }
+      }
+    },
+    "Talk unavailable" : {
+      "comment" : "Headline on the conversations widget when the server's Talk app is switched off, so there is nothing for it to list.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Talk nicht verfügbar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Talk no disponible"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Talk indisponible"
           }
         }
       }
@@ -646,29 +646,6 @@
         }
       }
     },
-    "This server does not have its Talk app switched on." : {
-      "comment" : "The sentence beneath the conversations widget's “Talk unavailable” headline. The Talk app is a Nextcloud server app named Talk.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auf diesem Server ist die App „Talk“ nicht aktiviert."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Este servidor no tiene activada la app Talk."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’application Talk n’est pas activée sur ce serveur."
-          }
-        }
-      }
-    },
     "This server does not have its activity app switched on." : {
       "comment" : "The sentence beneath the widget's “Activity unavailable” headline. The activity app is a Nextcloud server app named Activity.",
       "localizations" : {
@@ -692,25 +669,25 @@
         }
       }
     },
-    "Your recently active Nextcloud Talk conversations." : {
-      "comment" : "The conversations widget's description in the gallery somebody picks widgets from.",
+    "This server does not have its Talk app switched on." : {
+      "comment" : "The sentence beneath the conversations widget's “Talk unavailable” headline. The Talk app is a Nextcloud server app named Talk.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine zuletzt aktiven Nextcloud-Talk-Unterhaltungen."
+            "value" : "Auf diesem Server ist die App „Talk“ nicht aktiviert."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tus conversaciones recientes de Nextcloud Talk."
+            "value" : "Este servidor no tiene activada la app Talk."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tes conversations Nextcloud Talk récentes."
+            "value" : "L’application Talk n’est pas activée sur ce serveur."
           }
         }
       }
@@ -734,6 +711,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toi"
+          }
+        }
+      }
+    },
+    "Your recently active Nextcloud Talk conversations." : {
+      "comment" : "The widget's description in the gallery somebody picks widgets from.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine zuletzt aktiven Nextcloud-Talk-Unterhaltungen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus conversaciones recientes de Nextcloud Talk."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tes conversations Nextcloud Talk récentes."
           }
         }
       }
