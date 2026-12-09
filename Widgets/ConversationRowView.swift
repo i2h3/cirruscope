@@ -3,9 +3,9 @@
 
 import SwiftUI
 
-/// `ConversationRowView` is one line of the conversations widget: the conversation's picture badged with its unread state, the conversation's name with its last message beneath it, and how long ago it was last active.
+/// `ConversationRowView` is one line of the conversations widget: the conversation's picture badged with its unread state, the conversation's name, and how long ago it was last active.
 ///
-/// Like the activity row, the text stacks in two lines — which conversation, and what was last said in it — and the whole row is a link opening that conversation in the app.
+/// Unlike the activity row there is no subtitle — a conversation has no folder to name — so every size draws the same single line, and the whole row is a link opening that conversation in the app.
 struct ConversationRowView: View {
     /// `row` is the conversation being drawn.
     let row: ConversationRow
@@ -41,22 +41,12 @@ struct ConversationRowView: View {
         HStack(spacing: layout == .compact ? 7 : 9) {
             ConversationAvatarView(row: row, diameter: avatarDiameter, style: style, serverAddress: serverAddress, accountName: accountName)
 
-            VStack(alignment: .leading, spacing: 0) {
-                Text(verbatim: row.name)
-                    .font(.system(size: layout == .compact ? 10.5 : 11.5, weight: .semibold))
-                    .foregroundStyle(style.primaryText)
-                    .lineLimit(1)
-                    .truncationMode(.middle)
-
-                if let lastMessage = row.lastMessage {
-                    Text(verbatim: lastMessage)
-                        .font(.system(size: layout == .compact ? 9 : 9.5))
-                        .foregroundStyle(style.secondaryText)
-                        .lineLimit(1)
-                        .truncationMode(.tail)
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            Text(verbatim: row.name)
+                .font(.system(size: layout == .compact ? 10.5 : 11.5, weight: .semibold))
+                .foregroundStyle(style.primaryText)
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .frame(maxWidth: .infinity, alignment: .leading)
 
             if showsTime {
                 Text(row.lastActivity, format: .relative(presentation: .numeric, unitsStyle: .narrow))
@@ -66,7 +56,7 @@ struct ConversationRowView: View {
                     .fixedSize()
             }
         }
-        // One row is one thing to hear, in the order it is drawn: which conversation, what was last said in it, how much is unread in it, when it was last active.
+        // One row is one thing to hear, in the order it is drawn: which conversation, how much is unread in it, when it was last active.
         .accessibilityElement(children: .combine)
     }
 

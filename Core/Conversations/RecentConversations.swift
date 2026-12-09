@@ -67,10 +67,10 @@ enum RecentConversations {
         }
 
         do {
-            let entries = try await listEntries(from: server)
-            let rows = entries.map(ConversationRow.init).sortedByActivity()
+            let conversations = try await server.conversations()
+            let rows = conversations.map(ConversationRow.init).sortedByActivity()
 
-            logger.notice("Fetched \(entries.count, privacy: .public) conversation(s) in \(Self.milliseconds(since: started), privacy: .public) ms (\(reason))")
+            logger.notice("Fetched \(conversations.count, privacy: .public) conversation(s) in \(Self.milliseconds(since: started), privacy: .public) ms (\(reason))")
 
             return .fetched(rows, account: account)
         } catch is CancellationError {
@@ -91,35 +91,6 @@ enum RecentConversations {
             logger.notice("Could not fetch recent conversations after \(Self.milliseconds(since: started), privacy: .public) ms (\(reason)): \(error.localizedDescription)")
             return .unreachable
         }
-    }
-
-    /// `listEntries(from:)` asks the Talk room endpoint for its raw list, which carries each conversation's last message that Rainmaker's `Conversation` deliberately does not model.
-    ///
-    /// The request goes through `Server.makeOCSRequest`, the library's own extension point for fields it leaves out, and the response is decoded into `ConversationListResponse` rather than `ConversationsResponse` for that reason.
-    private static func listEntries(from server: Server) async throws -> [ConversationListEntry] {
-        let request = try server.makeOCSRequest(for: "apps/spreed/api/v4/room", method: .get)
-        let (data, urlResponse) = try await URLSession.shared.data(for: request)
-
-        guard let response = urlResponse as? HTTPURLResponse else {
-            throw RainmakerError.responseDecodingFailed(reason: "Failed to cast URLResponse to HTTPURLResponse.")
-        }
-
-        // The endpoint only exists while the Talk app is installed and enabled, so its absence surfaces as a not found error.
-        if response.statusCode == 404 {
-            throw RainmakerError.notFound
-        }
-
-        guard response.statusCode == 200 else {
-            throw RainmakerError.unexpectedStatus(code: response.statusCode)
-        }
-
-        let envelope = try JSONDecoder().decode(ConversationListResponse.self, from: data)
-
-        guard envelope.ocs.meta.status == "ok" else {
-            throw RainmakerError.responseDecodingFailed(reason: "OCS request failed (\(envelope.ocs.meta.statuscode)): \(envelope.ocs.meta.message ?? "No message.")")
-        }
-
-        return envelope.ocs.data
     }
 
     /// `milliseconds(since:)` is how long ago `start` was, in whole milliseconds, for the duration every line above carries.

@@ -11,7 +11,7 @@ struct ActivityRedactedView: View {
     /// `rowCount` is how many placeholder rows to draw, which matches what the size being drawn would really hold.
     let rowCount: Int
 
-    /// `showsSubtitle` is whether a row draws a second, narrower bar beneath its title, which both the activity and the conversation rows do.
+    /// `showsSubtitle` is whether a row draws a second, narrower bar beneath its title, which the activity rows do and the conversation rows do not.
     var showsSubtitle: Bool = true
 
     /// `style` is the resolved appearance to draw in.
