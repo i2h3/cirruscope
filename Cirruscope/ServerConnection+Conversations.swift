@@ -19,7 +19,7 @@ extension ServerConnection {
 
         do {
             let conversations = try await server.conversations()
-            let stored = conversations.map { ConversationTransferObject(id: $0.token, name: $0.displayName, kind: kind(of: $0.type), lastActivity: $0.lastActivity, avatarVersion: $0.avatarVersion) }
+            let stored = conversations.map { ConversationTransferObject(id: $0.token, name: $0.displayName, kind: ConversationKind.of($0.type), lastActivity: $0.lastActivity, avatarVersion: $0.avatarVersion) }
             logger.notice("Fetched \(stored.count, privacy: .public) Talk conversation(s)")
 
             let recorded = await record("the Talk conversations", fetchedFrom: address, as: credentials) {
@@ -61,19 +61,6 @@ extension ServerConnection {
 
         await MainActor.run {
             NotificationCenter.default.post(name: .conversationsDidChange, object: nil)
-        }
-    }
-
-    /// `kind(of:)` is the number the server uses for a conversation type, recovered from the value the network library decoded it into.
-    private static func kind(of type: ConversationType) -> ConversationKind {
-        switch type {
-            case .oneToOne: .oneToOne
-            case .group: .group
-            case .publicConversation: .publicConversation
-            case .changelog: .changelog
-            case .formerOneToOne: .formerOneToOne
-            case .noteToSelf: .noteToSelf
-            case let .other(rawValue): ConversationKind(rawValue: rawValue)
         }
     }
 }

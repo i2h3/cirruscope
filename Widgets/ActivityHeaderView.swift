@@ -3,8 +3,13 @@
 
 import SwiftUI
 
-/// `ActivityHeaderView` is the line every size of the widget opens with: the app's mark, the word `ACTIVITY`, and a marker when the feed is stale.
+/// `ActivityHeaderView` is the line every size of a widget opens with: the widget's name in capitals, and a marker when its list is stale.
+///
+/// Shared by the activity and the conversations widget, which differ only in the word drawn.
 struct ActivityHeaderView: View {
+    /// `title` is the widget's name, drawn in capitals by the view itself, so translated in sentence case.
+    let title: Text
+
     /// `style` is the resolved appearance to draw in.
     let style: ActivityStyle
 
@@ -20,7 +25,7 @@ struct ActivityHeaderView: View {
     /// `body` draws the header.
     var body: some View {
         HStack(spacing: 3) {
-            Text("Activity", comment: "The widget's name, used both in the gallery somebody picks widgets from and as the heading above the activity it lists. The heading is drawn in capitals, which the app applies itself, so translate this in sentence case — and as a word rather than a transliteration.")
+            title
                 .font(.system(size: size * 0.6, weight: .bold))
                 .kerning(size * 0.08)
                 .foregroundStyle(headingStyle)

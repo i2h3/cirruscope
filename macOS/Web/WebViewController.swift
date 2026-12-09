@@ -242,6 +242,12 @@ class WebViewController: NSViewController, WKScriptMessageHandler {
         webView.load(authenticatedRequest(for: url))
     }
 
+    /// `load(_:)` navigates the web view to `url`, with the app password attached, as a retry does and an initial load does.
+    func load(_ url: URL) {
+        logger.info("Navigating to \(url.absoluteString) (WebViewController \(self.logID))")
+        webView.load(authenticatedRequest(for: url))
+    }
+
     // MARK: - Background
 
     /// `updateBackdrop()` paints the server's theming background behind the web view, its plain color or the cached copy of its image, or nothing when neither is available so the window material shows through.

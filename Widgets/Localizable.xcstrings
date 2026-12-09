@@ -36,6 +36,41 @@
         }
       }
     },
+    "%lld unread messages" : {
+      "comment" : "Read aloud by VoiceOver after a conversation's name, counting the messages unread in it, which the widget draws as a number on the avatar's badge and writes no word for. The placeholder is the count.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ungelesene Nachrichten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld mensajes sin leer"
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld message non lu"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld messages non lus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Activity" : {
       "comment" : "The widget's name, used both in the gallery somebody picks widgets from and as the heading above the activity it lists. The heading is drawn in capitals, which the app applies itself, so translate this in sentence case — and as a word rather than a transliteration.",
       "localizations" : {
@@ -151,6 +186,29 @@
         }
       }
     },
+    "Conversations" : {
+      "comment" : "The widget's name, used both in the gallery somebody picks widgets from and as the heading above the conversations it lists. The heading is drawn in capitals, which the app applies itself, so translate this in sentence case — and as a word rather than a transliteration.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterhaltungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversations"
+          }
+        }
+      }
+    },
     "Created" : {
       "comment" : "What happened to a file, read aloud by VoiceOver: it was created. The row draws this as a glyph on the avatar's badge and writes no word for it, so this is the only form a screen reader gets.",
       "localizations" : {
@@ -197,6 +255,52 @@
         }
       }
     },
+    "mentioned" : {
+      "comment" : "Read aloud by VoiceOver after a conversation's name when the account was mentioned among its unread messages, which the widget draws as an @ on the avatar's badge and writes no word for.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "erwähnt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mencionado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mentionné"
+          }
+        }
+      }
+    },
+    "No conversations yet" : {
+      "comment" : "Headline on the conversations widget when the server lists no Talk conversation at all. Calm rather than literal: it means there is nothing to show, and that is fine.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Unterhaltungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay conversaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore de conversation"
+          }
+        }
+      }
+    },
     "No file changes to show." : {
       "comment" : "The sentence beneath the widget's “All quiet” headline.",
       "localizations" : {
@@ -216,6 +320,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune modification de fichier à afficher."
+          }
+        }
+      }
+    },
+    "Talk conversations you join will show up here." : {
+      "comment" : "The sentence beneath the conversations widget's “No conversations yet” headline.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Talk-Unterhaltungen, denen du beitrittst, erscheinen hier."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las conversaciones de Talk a las que te unas aparecerán aquí."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les conversations Talk que tu rejoins apparaîtront ici."
+          }
+        }
+      }
+    },
+    "Talk unavailable" : {
+      "comment" : "Headline on the conversations widget when the server's Talk app is switched off, so there is nothing for it to list.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Talk nicht verfügbar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Talk no disponible"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Talk indisponible"
           }
         }
       }
@@ -496,6 +646,29 @@
         }
       }
     },
+    "This server does not have its Talk app switched on." : {
+      "comment" : "The sentence beneath the conversations widget's “Talk unavailable” headline. The Talk app is a Nextcloud server app named Talk.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem Server ist die App „Talk“ nicht aktiviert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este servidor no tiene activada la app Talk."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’application Talk n’est pas activée sur ce serveur."
+          }
+        }
+      }
+    },
     "This server does not have its activity app switched on." : {
       "comment" : "The sentence beneath the widget's “Activity unavailable” headline. The activity app is a Nextcloud server app named Activity.",
       "localizations" : {
@@ -515,6 +688,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "L’application Activité n’est pas activée sur ce serveur."
+          }
+        }
+      }
+    },
+    "Your recently active Nextcloud Talk conversations." : {
+      "comment" : "The conversations widget's description in the gallery somebody picks widgets from.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine zuletzt aktiven Nextcloud-Talk-Unterhaltungen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus conversaciones recientes de Nextcloud Talk."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tes conversations Nextcloud Talk récentes."
           }
         }
       }

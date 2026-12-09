@@ -11,6 +11,9 @@ struct ActivityRedactedView: View {
     /// `rowCount` is how many placeholder rows to draw, which matches what the size being drawn would really hold.
     let rowCount: Int
 
+    /// `showsSubtitle` is whether a row draws a second, narrower bar beneath its title, which the activity rows do and the conversation rows do not.
+    var showsSubtitle: Bool = true
+
     /// `style` is the resolved appearance to draw in.
     let style: ActivityStyle
 
@@ -36,7 +39,10 @@ struct ActivityRedactedView: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 bar(height: 8, fraction: width.title, fill: style.placeholderStrong)
-                bar(height: 6, fraction: width.subtitle, fill: style.placeholderWeak)
+
+                if showsSubtitle {
+                    bar(height: 6, fraction: width.subtitle, fill: style.placeholderWeak)
+                }
             }
 
             Spacer(minLength: 0)

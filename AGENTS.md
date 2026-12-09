@@ -42,7 +42,7 @@ Every type has a documentation comment saying what it is: read it before editing
 | `Cirruscope/` | both apps | bundle identity, entitlements, the apps' privacy manifest, `AppIcon.icon` (both platforms), sign-in, the web views' shared decisions and scripts, persistence, App Intents, the server's notifications in Notification Center, the store-writing halves of `ServerConnection` |
 | `Core/` | both apps and `Widgets` | one subfolder per domain, six cross-domain files, `Assets.xcassets` |
 | `macOS/`, `iOS/` | that app | AppKit or SwiftUI user interface and platform integration, String Catalogs |
-| `Widgets/` | the extension, against each app's SDK | the activity widget, its own `Info.plist`, privacy manifest and String Catalog |
+| `Widgets/` | the extension, against each app's SDK | the activity and conversations widgets, the extension's own `Info.plist`, privacy manifest and String Catalog |
 | `Tests/` | both test targets | suites over shared code |
 | `macOSTests/`, `iOSTests/` | that test target | suites over one platform's code |
 | `.github/`, `AppStore/`, `Website/`, `Documentation/`, `Tools/` | nothing | GitHub configuration, App Store texts, the website, on-demand documents, check scripts |
@@ -85,7 +85,7 @@ The root holds `Cirruscope.xcconfig`, the only file that names a team, `Cirrusco
 - `Core/`: `Account/` (credentials, the Keychain), `Activity/` (the widget's feed), `Notifications/` (the unread notifications fetch, their value snapshot and the badge decision), `RemoteAssets/` (the asset cache, icons, avatars and the `SVG/` renderer), and `Conversations/`, `Collectives/`, `Notes/` and `ServerApps/` (a value snapshot, its one order and the route opening it), beside `AppGroup`, `InfoPlist`, `Logging`, `CirruscopeError`, `SameOriginURL` and `ServerConnection`.
 - `macOS/`: `AppDelegate/` (the delegate, its menus, window restoration), `Web/` (the web view, its windows, what is forwarded into the page), `Downloads/`, `Settings/` (the settings tabs, the macOS-only notification names), `ServerAddress/` (the AppKit half of sign-in), `Views/`, `Notifications/`, `Scripts/`, `Models/` and `Persistence/` (the Mac's halves of shared types, the file-based Keychain move among them), and `Base.lproj/Main.storyboard` with its catalog in `mul.lproj/`.
 - `iOS/`: `iOSApp`, `ContentView`, the iPad's View menu commands, `Views/`, `Models/` (`Store`, the observable app state, and the script-message bridges), `Web/` (the navigation decider, the user agent, the iOS-only scripts), `Notifications/` (the app icon badge, the background refresh and the iOS halves of the shared notification code), `Persistence/` and `Scripts/`.
-- `Widgets/`: `WidgetsBundle`, the activity widget's timeline provider, entry and views, and `ActivityStyle`, every colour in one place.
+- `Widgets/`: `WidgetsBundle`, the activity and conversations widgets' timeline providers, entries and views, and `ActivityStyle`, every colour in one place.
 
 **`AppStore/`** holds the App Store Connect and TestFlight texts, one file per field at `AppStore/<marketing version>/<platform>/<language>/<field>.txt`.
 `<marketing version>` is the `MARKETING_VERSION` the texts were or will be submitted with, its folder a draft until a git tag of the same name exists and afterwards a record of what was published, not edited.

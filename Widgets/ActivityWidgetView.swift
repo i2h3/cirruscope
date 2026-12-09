@@ -22,6 +22,7 @@ struct ActivityWidgetView: View {
 
         VStack(alignment: .leading, spacing: 2) {
             ActivityHeaderView(
+                title: Text("Activity", comment: "The widget's name, used both in the gallery somebody picks widgets from and as the heading above the activity it lists. The heading is drawn in capitals, which the app applies itself, so translate this in sentence case — and as a word rather than a transliteration."),
                 style: style,
                 isProminent: entry.content != .empty,
                 isStale: entry.isStale,

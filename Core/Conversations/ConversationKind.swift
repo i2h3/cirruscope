@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import Foundation
+import Rainmaker
 
 /// `ConversationKind` is what kind of Nextcloud Talk conversation something is, as the server numbers them.
 struct ConversationKind: RawRepresentable, Hashable, Codable, Sendable {
@@ -25,4 +26,19 @@ struct ConversationKind: RawRepresentable, Hashable, Codable, Sendable {
 
     /// `noteToSelf` is the conversation the server gives every account for talking to itself.
     static let noteToSelf = ConversationKind(rawValue: 6)
+
+    /// `of(_:)` is the kind the network library decoded a conversation's type into, recovered from the value that type wraps.
+    ///
+    /// A static factory rather than an initializer so the synthesized `init(rawValue:)` stays the type's only initializer.
+    static func of(_ type: ConversationType) -> ConversationKind {
+        switch type {
+            case .oneToOne: .oneToOne
+            case .group: .group
+            case .publicConversation: .publicConversation
+            case .changelog: .changelog
+            case .formerOneToOne: .formerOneToOne
+            case .noteToSelf: .noteToSelf
+            case let .other(rawValue): ConversationKind(rawValue: rawValue)
+        }
+    }
 }
