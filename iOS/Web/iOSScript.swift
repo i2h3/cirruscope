@@ -6,9 +6,6 @@ import os
 
 /// `iOSScript` enumerates the JavaScript resources bundled with the iOS app that `NextcloudView` injects into or evaluates within its `WebPage`.
 enum iOSScript: String {
-    /// `notificationsPanel` clicks Nextcloud's notifications bell to open the panel it hangs in the page header.
-    case notificationsPanel = "NotificationsPanel"
-
     /// `notificationsPanelState` resolves Nextcloud's notifications menu, publishes the selector that matched onto `<html>`, and reports its availability and open state through the `notificationsPanelState` message handler.
     case notificationsPanelState = "NotificationsPanelState"
 

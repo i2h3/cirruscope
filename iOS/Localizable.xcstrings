@@ -1,98 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Collective in Nextcloud Collectives" : {
-      "comment" : "Spotlight subtitle for a collective, naming what the result is and the Nextcloud app it lives in.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kollektiv in Nextcloud Collectives"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Colectivo en Nextcloud Collectives"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Collectif dans Nextcloud Collectives"
-          }
-        }
-      }
-    },
-    "Conversation in Nextcloud Talk" : {
-      "comment" : "Spotlight subtitle for a Talk conversation, naming what the result is and the Nextcloud app it lives in.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unterhaltung in Nextcloud Talk"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conversación en Nextcloud Talk"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conversation dans Nextcloud Talk"
-          }
-        }
-      }
-    },
-    "Note in Nextcloud Notes" : {
-      "comment" : "Spotlight subtitle for a note, naming what the result is and the Nextcloud app it lives in.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notiz in Nextcloud Notes"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nota en Nextcloud Notes"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Note dans Nextcloud Notes"
-          }
-        }
-      }
-    },
-    "Page in Nextcloud Collectives" : {
-      "comment" : "Spotlight subtitle for a page of a collective, naming what the result is and the Nextcloud app it lives in.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seite in Nextcloud Collectives"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Página en Nextcloud Collectives"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Page dans Nextcloud Collectives"
-          }
-        }
-      }
-    },
     "“%@” is not a valid server name. Please check the address and try again." : {
       "comment" : "Error shown when the server name in the entered address cannot name a server; the placeholder is that name.",
       "localizations" : {
@@ -462,29 +370,6 @@
         }
       }
     },
-    "Account" : {
-      "comment" : "Label of the toolbar control that opens the account menu.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Konto"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuenta"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compte"
-          }
-        }
-      }
-    },
     "App" : {
       "comment" : "Title of the App Shortcuts parameter that selects which Nextcloud server app to open.",
       "localizations" : {
@@ -504,29 +389,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Application"
-          }
-        }
-      }
-    },
-    "App Navigation" : {
-      "comment" : "Label of the toolbar control that shows or hides the loaded Nextcloud app's own navigation inside the web view.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App-Navigation"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Navegación de la aplicación"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Navigation de l'application"
           }
         }
       }
@@ -623,6 +485,29 @@
         }
       }
     },
+    "Collective in Nextcloud Collectives" : {
+      "comment" : "Spotlight subtitle for a collective, naming what the result is and the Nextcloud app it lives in.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kollektiv in Nextcloud Collectives"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colectivo en Nextcloud Collectives"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collectif dans Nextcloud Collectives"
+          }
+        }
+      }
+    },
     "collective page" : {
       "comment" : "Synonym Siri accepts for the collective-page entity type.",
       "localizations" : {
@@ -688,6 +573,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conversation"
+          }
+        }
+      }
+    },
+    "Conversation in Nextcloud Talk" : {
+      "comment" : "Spotlight subtitle for a Talk conversation, naming what the result is and the Nextcloud app it lives in.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterhaltung in Nextcloud Talk"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversación en Nextcloud Talk"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversation dans Nextcloud Talk"
           }
         }
       }
@@ -781,29 +689,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adresse de serveur non valide"
-          }
-        }
-      }
-    },
-    "Logout" : {
-      "comment" : "A menu item in the account menu that signs out of the connected server.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abmelden"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cerrar sesión"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se déconnecter"
           }
         }
       }
@@ -1065,25 +950,25 @@
         }
       }
     },
-    "Notifications" : {
-      "comment" : "A menu item in the account menu that opens the connected server's own notifications panel in the web view. Shown only while notifications are waiting.",
+    "Note in Nextcloud Notes" : {
+      "comment" : "Spotlight subtitle for a note, naming what the result is and the Nextcloud app it lives in.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Benachrichtigungen"
+            "value" : "Notiz in Nextcloud Notes"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Notificaciones"
+            "value" : "Nota en Nextcloud Notes"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Notifications"
+            "value" : "Note dans Nextcloud Notes"
           }
         }
       }
@@ -1341,6 +1226,29 @@
         }
       }
     },
+    "Page in Nextcloud Collectives" : {
+      "comment" : "Spotlight subtitle for a page of a collective, naming what the result is and the Nextcloud app it lives in.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seite in Nextcloud Collectives"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Página en Nextcloud Collectives"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page dans Nextcloud Collectives"
+          }
+        }
+      }
+    },
     "Please enter the address of your Nextcloud server." : {
       "comment" : "Error shown when the server address field is empty.",
       "localizations" : {
@@ -1410,29 +1318,6 @@
         }
       }
     },
-    "Rate Cirruscope" : {
-      "comment" : "A menu item in the account menu that opens the App Store page where the user can rate and review Cirruscope.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cirruscope bewerten"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Valorar Cirruscope"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Évaluer Cirruscope"
-          }
-        }
-      }
-    },
     "Server address" : {
       "comment" : "The server address field on the iOS sign-in screen: both the label above it and the field's own accessibility label, which are one string because they are the same words. The field itself displays an example address as its prompt rather than this.",
       "localizations" : {
@@ -1475,29 +1360,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "application du serveur"
-          }
-        }
-      }
-    },
-    "Settings" : {
-      "comment" : "A menu item in the account menu that opens the connected server's personal settings page in the web view.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Einstellungen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajustes"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paramètres"
           }
         }
       }
@@ -1958,6 +1820,75 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ton expérience Nextcloud, sublimée."
+          }
+        }
+      }
+    },
+    "Check your internet connection and make sure the server is online, then try again." : {
+      "comment" : "Explanation shown in the web view when a page load failed.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überprüfe deine Internetverbindung und stelle sicher, dass der Server online ist. Versuche es dann erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprueba tu conexión a internet y asegúrate de que el servidor esté en línea. Luego, vuelve a intentarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifie ta connexion Internet et assure-toi que le serveur est en ligne, puis réessaie."
+          }
+        }
+      }
+    },
+    "Retry" : {
+      "comment" : "Button shown in the web view when a page load failed, re-issuing that load.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer"
+          }
+        }
+      }
+    },
+    "Server unreachable" : {
+      "comment" : "Headline shown in the web view when a page load failed.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server nicht erreichbar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servidor no disponible"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serveur injoignable"
           }
         }
       }

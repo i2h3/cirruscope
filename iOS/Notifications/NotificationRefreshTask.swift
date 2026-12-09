@@ -42,7 +42,7 @@ enum NotificationRefreshTask {
 
         logger.notice("Background refresh started (pid \(processID, privacy: .public), run \(runID, privacy: .public))")
 
-        submitRequest(reason: "re-arm")
+        await submitRequest(reason: "re-arm")
 
         await NotificationAuthorization.logState(reason: "background")
 
@@ -68,14 +68,14 @@ enum NotificationRefreshTask {
     }
 
     /// Ask the system to wake the app for another refresh, replacing any request already pending.
-    static func submitRequest(reason: StaticString) {
+    static func submitRequest(reason: StaticString) async {
         let request = BGAppRefreshTaskRequest(identifier: identifier)
         request.earliestBeginDate = Date(timeIntervalSinceNow: earliestInterval)
 
         logger.debug("Submitting a background refresh request (\(reason))")
 
         do {
-            try BGTaskScheduler.shared.submit(request)
+            try await BGTaskScheduler.shared.submitTaskRequest(request)
             logger.notice("Submitted a background refresh request for \(identifier, privacy: .public) to start no earlier than \(Int(Self.earliestInterval), privacy: .public) s from now (\(reason))")
         } catch {
             let failure = error as NSError
