@@ -4,7 +4,7 @@
 import Foundation
 import Rainmaker
 
-/// `ConversationRow` is one line of the conversations widget, reduced to exactly what a layout draws: the conversation itself, and what the server last reported as unread in it.
+/// `ConversationRow` is one line of the conversations widget, reduced to exactly what a layout draws: the conversation itself, what the server last reported as unread in it, and its last message as a preview line.
 ///
 /// The unread count and the mention flag live here and deliberately not on `ConversationTransferObject`: what reads that one is Spotlight, which is not re-donated when a message arrives, so a stored count there would be confidently wrong for as long as nobody opens Talk. The widget fetches its own list on every refresh, so a count it draws is only ever as old as that fetch.
 struct ConversationRow: Identifiable, Hashable, Codable, Sendable {
@@ -16,6 +16,9 @@ struct ConversationRow: Identifiable, Hashable, Codable, Sendable {
 
     /// `hasUnreadMention` is whether the account was mentioned among the unread messages, which the badge shows as an @ instead of the count.
     let hasUnreadMention: Bool
+
+    /// `lastMessage` is the conversation's last message as a one-line preview, or `nil` when it has none to show.
+    let lastMessage: String?
 
     /// `id` is the conversation's token, which is what the row's tap address and its avatar are keyed by.
     var id: String {
@@ -42,20 +45,41 @@ struct ConversationRow: Identifiable, Hashable, Codable, Sendable {
         ActivityRow.initials(forDisplayName: name)
     }
 
-    /// `init(conversation:unreadCount:hasUnreadMention:)` builds a row from its parts.
-    init(conversation: ConversationTransferObject, unreadCount: Int, hasUnreadMention: Bool) {
+    /// `init(conversation:unreadCount:hasUnreadMention:lastMessage:)` builds a row from its parts.
+    init(conversation: ConversationTransferObject, unreadCount: Int, hasUnreadMention: Bool, lastMessage: String? = nil) {
         self.conversation = conversation
         self.unreadCount = unreadCount
         self.hasUnreadMention = hasUnreadMention
+        self.lastMessage = lastMessage
     }
 
-    /// `init(_:)` prepares one conversation the server listed for drawing.
+    /// `init(_:)` prepares one conversation the server listed for drawing, its last message as the preview line.
     init(_ conversation: Conversation) {
+        let lastMessage = conversation.lastMessage
+
         self.init(
             conversation: ConversationTransferObject(id: conversation.token, name: conversation.displayName, kind: ConversationKind.of(conversation.type), lastActivity: conversation.lastActivity, avatarVersion: conversation.avatarVersion),
             unreadCount: conversation.unreadMessages,
-            hasUnreadMention: conversation.unreadMention
+            hasUnreadMention: conversation.unreadMention,
+            lastMessage: Self.preview(ofMessage: lastMessage?.message ?? "", parameters: lastMessage?.messageParameters.mapValues(\.name) ?? [:])
         )
+    }
+
+    /// `preview(ofMessage:parameters:)` is one message as the one-line preview under a conversation's name: its text with each `{placeholder}` marker resolved to the parameter's display name, or `nil` when there is no text to show.
+    static func preview(ofMessage message: String, parameters: [String: String]) -> String? {
+        let trimmed = message.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        guard trimmed.isEmpty == false else {
+            return nil
+        }
+
+        var text = trimmed
+
+        for (placeholder, name) in parameters {
+            text = text.replacingOccurrences(of: "{\(placeholder)}", with: name)
+        }
+
+        return text
     }
 }
 

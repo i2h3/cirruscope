@@ -21,6 +21,26 @@ struct ConversationRowTests {
         #expect(row.avatarVersion == "v1")
         #expect(row.unreadCount == 4)
         #expect(row.hasUnreadMention == true)
+        #expect(row.lastMessage == nil)
+    }
+
+    @Test
+    func `A row carries its last message preview when it has one`() {
+        let row = ConversationRow(conversation: ConversationTransferObject(id: "tok3n000", name: "Design", kind: .group, lastActivity: Date(timeIntervalSince1970: 100), avatarVersion: "v1"), unreadCount: 0, hasUnreadMention: false, lastMessage: "See you at nine")
+
+        #expect(row.lastMessage == "See you at nine")
+    }
+
+    @Test
+    func `A preview resolves the message's placeholders to their parameter names`() {
+        #expect(ConversationRow.preview(ofMessage: "{user} check the new icons", parameters: ["user": "Alice Adams"]) == "Alice Adams check the new icons")
+        #expect(ConversationRow.preview(ofMessage: "See you at nine", parameters: [:]) == "See you at nine")
+    }
+
+    @Test
+    func `A blank message has no preview`() {
+        #expect(ConversationRow.preview(ofMessage: "  ", parameters: [:]) == nil)
+        #expect(ConversationRow.preview(ofMessage: "", parameters: ["file": "report.pdf"]) == nil)
     }
 
     @Test
