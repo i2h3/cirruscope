@@ -105,6 +105,21 @@
       ],
     }, {
       "kind": "folder",
+      "path": "FileProvider",
+      "target-membership": [
+        "FileProvider",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "FileProvider",
+          "exclusions": [
+            "FileProvider.xcconfig",
+            "Info.plist",
+          ],
+        },
+      ],
+    }, {
+      "kind": "folder",
       "path": "iOS",
       "target-membership": [
         "iOS",
@@ -133,6 +148,7 @@
         },
       ],
     },
+    { "kind": "folder", "path": "Packages" },
     { "kind": "folder", "path": "Tools" },
     { "kind": "folder", "path": "Website" },
     {
@@ -143,6 +159,7 @@
         { "path": "<DEVELOPER>/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/WebKit.framework", "target-membership": [ "iOS/frameworks" ] },
         { "path": "<SDK>/System/Library/Frameworks/WidgetKit.framework", "target-membership": [ "Widgets/frameworks" ] },
         { "path": "<SDK>/System/Library/Frameworks/SwiftUI.framework", "target-membership": [ "Widgets/frameworks" ] },
+        { "path": "<SDK>/System/Library/Frameworks/UniformTypeIdentifiers.framework", "target-membership": [ "FileProvider/frameworks" ] },
       ],
     }, {
       "kind": "group",
@@ -162,6 +179,7 @@
             { "build-phase": "iOS/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" },
           ],
         },
+        { "path": "<PRODUCTS>/FileProviderExtension.appex", "id": "AA04737E30CC22A900420712", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "macOS/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
       ],
     },
   ],
@@ -177,6 +195,7 @@
       ],
       "dependencies": [
         "Widgets",
+        "FileProvider",
       ],
       "build-phases": [
         "compile-sources",
@@ -396,6 +415,51 @@
         "SWIFT_EMIT_LOC_STRINGS": "YES",
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
       },
+    }, {
+      "name": "FileProvider",
+      "id": "AA04737D30CC22A900420712",
+      "product": "Products/FileProviderExtension.appex",
+      "product-type": "app-extension",
+      "specialized-configurations": [
+        { "name": "Debug", "file": { "anchor": "FileProvider", "relative-path": "FileProvider.xcconfig" } },
+        { "name": "Release", "file": { "anchor": "FileProvider", "relative-path": "FileProvider.xcconfig" } },
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "package-product-members": [
+        {
+          "product-name": "CirruscopeFileProvider",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
+      "build-settings": {
+        "ENABLE_APP_SANDBOX": "YES",
+        "ENABLE_INCOMING_NETWORK_CONNECTIONS": "NO",
+        "ENABLE_OUTGOING_NETWORK_CONNECTIONS": "YES",
+        "ENABLE_RESOURCE_ACCESS_AUDIO_INPUT": "NO",
+        "ENABLE_RESOURCE_ACCESS_BLUETOOTH": "NO",
+        "ENABLE_RESOURCE_ACCESS_CALENDARS": "NO",
+        "ENABLE_RESOURCE_ACCESS_CAMERA": "NO",
+        "ENABLE_RESOURCE_ACCESS_CONTACTS": "NO",
+        "ENABLE_RESOURCE_ACCESS_LOCATION": "NO",
+        "ENABLE_RESOURCE_ACCESS_PRINTING": "NO",
+        "ENABLE_RESOURCE_ACCESS_USB": "NO",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "FileProvider/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "Cirruscope File Provider",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/../Frameworks",
+          "@executable_path/../../../../Frameworks",
+        ],
+        "SKIP_INSTALL": "YES",
+        "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+      },
     },
   ],
   "build-settings": {
@@ -463,5 +527,5 @@
     "SWIFT_OPTIMIZATION_LEVEL[config=Debug]": "-Onone",
   },
   "last-upgrade": "26.6",
-  "last-swift-update": "26.6",
+  "last-swift-update": "27.2",
 }

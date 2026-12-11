@@ -1,0 +1,15 @@
+// SPDX-FileCopyrightText: 2026 Iva Horn
+// SPDX-License-Identifier: MIT
+
+// Configuration settings file format documentation can be found at:
+// https://developer.apple.com/documentation/xcode/adding-a-build-configuration-file-to-your-project
+
+#include "../Cirruscope.xcconfig"
+
+CODE_SIGN_ENTITLEMENTS = Cirruscope/Cirruscope.entitlements
+INFOPLIST_FILE = FileProvider/Info.plist
+PRODUCT_BUNDLE_IDENTIFIER = $(CIRRUSCOPE_BASE_BUNDLE_IDENTIFIER).file-provider
+PRODUCT_NAME = $(TARGET_NAME)Extension
+REGISTER_APP_GROUPS = YES
+
+#include? "Local.xcconfig"
