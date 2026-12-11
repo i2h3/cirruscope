@@ -55,12 +55,15 @@ struct ConversationMessagesWidgetView: View {
                 size: headerSize
             )
 
-            // Top-aligned and clipped: the content gets whatever height the header and footnote leave, its rows
-            // start at the top of that area with the free space below a short list, and a long one is cropped at
-            // the bottom rather than pushing the header and the footnote out of the card.
-            content(style)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                .clipped()
+            // The content is hard-bounded to the height the header and the footnote leave, rather than merely
+            // flexible: a flexible frame still lays out by ideal size once the list is taller than the space
+            // left, which is what pushed the header out of the card. Bounded, the rows start at the top of
+            // the area with the free space below a short list, and a long one is cropped at the bottom.
+            GeometryReader { geometry in
+                content(style)
+                    .frame(width: geometry.size.width, height: geometry.size.height, alignment: .topLeading)
+                    .clipped()
+            }
 
             if let footnote = footnote(style) {
                 // Bounded because the list pays for every line of it, as in the conversations widget.
