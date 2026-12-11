@@ -55,8 +55,12 @@ struct ConversationMessagesWidgetView: View {
                 size: headerSize
             )
 
+            // Top-aligned and clipped: the content gets whatever height the header and footnote leave, its rows
+            // start at the top of that area with the free space below a short list, and a long one is cropped at
+            // the bottom rather than pushing the header and the footnote out of the card.
             content(style)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .clipped()
 
             if let footnote = footnote(style) {
                 // Bounded because the list pays for every line of it, as in the conversations widget.

@@ -43,7 +43,7 @@ struct ConversationMessageRowView: View {
             if row.isDeleted {
                 Text("Message deleted", comment: "A message the server has deleted since it was sent, drawn in the widget in place of the text, which is no longer shown.")
                     .italic()
-                    .foregroundStyle(style.secondaryText)
+                    .foregroundStyle(style.tertiaryText)
             } else if row.isSystemMessage, let text = row.text {
                 Text(verbatim: text)
                     .italic()
