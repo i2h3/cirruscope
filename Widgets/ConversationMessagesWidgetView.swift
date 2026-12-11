@@ -1,0 +1,177 @@
+// SPDX-FileCopyrightText: 2026 Iva Horn
+// SPDX-License-Identifier: MIT
+
+import SwiftUI
+import WidgetKit
+
+/// `ConversationMessagesWidgetView` is the whole widget: a header naming the configured conversation, and whatever the entry says belongs under it.
+///
+/// It mirrors `ConversationsWidgetView` — how a family maps onto the design's cards, how many rows fit, which scale they are drawn at — and differs in what it shows and where a tap goes: the rows are messages rather than conversations, and the card as a whole opens the configured conversation in the app, not Talk in general.
+struct ConversationMessagesWidgetView: View {
+    /// `entry` is what to draw.
+    let entry: ConversationMessagesEntry
+
+    /// `family` is the size being drawn, which decides the layout.
+    @Environment(\.widgetFamily)
+    private var family
+
+    /// `body` draws the card, and makes it a link wherever it has something to open: the configured conversation where it shows messages, the app behind the widget where it does not.
+    var body: some View {
+        if let url = tapURL {
+            Link(destination: url) {
+                card
+            }
+        } else {
+            card
+        }
+    }
+
+    /// `tapURL` is where a tap on the card as a whole opens, or `nil` for the redacted shape, which is drawn before anything is fetched and must not claim to open anything.
+    private var tapURL: URL? {
+        switch entry.content {
+            case .feed, .empty:
+                guard let token = entry.conversationToken else {
+                    return nil
+                }
+
+                return ConversationWebRoute.deepLink(forToken: token)
+            case .notSignedIn, .unavailable, .noConversation:
+                return ConversationWebRoute.talkDeepLink
+            case .redacted:
+                return nil
+        }
+    }
+
+    /// `card` draws the header and the content beneath it.
+    private var card: some View {
+        let style = ActivityStyle()
+
+        return VStack(alignment: .leading, spacing: 2) {
+            ActivityHeaderView(
+                title: headerTitle,
+                style: style,
+                isProminent: entry.content != .empty,
+                isStale: entry.isStale,
+                size: headerSize
+            )
+
+            content(style)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+
+            if let footnote = footnote(style) {
+                // Bounded because the list pays for every line of it, as in the conversations widget.
+                footnote
+                    .lineLimit(2)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .containerBackground(style.cardBackground, for: .widget)
+    }
+
+    /// `headerTitle` is the configured conversation's name, which is what this widget is about, or the widget's own name where none is configured.
+    private var headerTitle: Text {
+        if let name = entry.conversationName {
+            return Text(verbatim: name) as Text
+        }
+
+        return Text("Conversation", comment: "The widget's name, used in the gallery somebody picks widgets from and as the heading above the messages it lists when no conversation is configured. The heading is drawn in capitals, which the app applies itself, so translate this in sentence case.")
+    }
+
+    /// `content(_:)` is whatever the entry says belongs under the header.
+    @ViewBuilder
+    private func content(_ style: ActivityStyle) -> some View {
+        switch entry.content {
+            case let .feed(rows):
+                VStack(spacing: 0) {
+                    ForEach(0 ..< rowCount, id: \.self) { index in
+                        feedRow(rows, at: index, style: style)
+                            .frame(maxHeight: .infinity)
+                    }
+                }
+                // The design dims a stale list rather than replacing it, so the rows stay exactly where they were and
+                // only their weight changes.
+                .opacity(entry.isStale ? 0.45 : 1)
+
+            case .empty:
+                ActivityMessageView(
+                    headline: "No messages yet",
+                    message: "Messages sent in this conversation will show up here.",
+                    style: style
+                )
+
+            case .notSignedIn:
+                ActivityMessageView(
+                    headline: "Not signed in",
+                    message: "Open Cirruscope to add your Nextcloud server.",
+                    callToAction: "Open Cirruscope",
+                    style: style
+                )
+
+            case .unavailable:
+                ActivityMessageView(
+                    headline: "Talk unavailable",
+                    message: "This server does not have its Talk app switched on.",
+                    style: style
+                )
+
+            case .noConversation:
+                ActivityMessageView(
+                    headline: "Conversation unavailable",
+                    message: "It may have been deleted, or you no longer take part in it.",
+                    style: style
+                )
+
+            case .redacted:
+                ActivityRedactedView(rowCount: rowCount, showsSubtitle: true, style: style)
+        }
+    }
+
+    /// `feedRow(_:at:style:)` is the row belonging to one of the card's slots, or the empty space where a shorter list has none, drawn exactly as the conversations widget's feed slots are.
+    @ViewBuilder
+    private func feedRow(_ rows: [ConversationMessageRow], at index: Int, style: ActivityStyle) -> some View {
+        if index < rows.count {
+            ConversationMessageRowView(row: rows[index], layout: rowLayout, showsTime: showsTime, style: style)
+        } else {
+            Color.clear
+        }
+    }
+
+    /// `footnote(_:)` is the dim line at the foot of the card, which only a stale list has: it says when its rows were last true, because rows with no date on them would simply read as current.
+    private func footnote(_ style: ActivityStyle) -> Text? {
+        guard let fetchedAt = entry.fetchedAt else {
+            return nil
+        }
+
+        guard entry.isStale else {
+            return nil
+        }
+
+        return Text("Can't reach server · shown \(fetchedAt, format: .relative(presentation: .numeric, unitsStyle: .narrow))", comment: "Footnote on the widget when the server could not be reached, so the list shown is older than it should be. The placeholder is how long ago it was read.")
+            .font(.system(size: 8.5))
+            .foregroundStyle(style.warning) as Text
+    }
+
+    /// `rowCount` is how many rows this size holds, taken from the design's cards, the same as the conversations widget's.
+    private var rowCount: Int {
+        family == .systemLarge ? 10 : 3
+    }
+
+    /// `rowLayout` is the scale this size draws its rows at, the same rule the conversations widget's rows follow.
+    private var rowLayout: ActivityRowView.Layout {
+        family == .systemLarge ? .regular : .compact
+    }
+
+    /// `showsTime` is whether a row trails when the message was sent, which is a matter of width rather than of height.
+    private var showsTime: Bool {
+        family != .systemSmall
+    }
+
+    /// `headerSize` is the scale the header is drawn at, which the design grows with the card.
+    private var headerSize: CGFloat {
+        #if os(macOS)
+            15
+        #else
+            family == .systemLarge ? 18 : 16
+        #endif
+    }
+}

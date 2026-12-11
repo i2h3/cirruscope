@@ -737,6 +737,259 @@
           }
         }
       }
+    },
+    "Conversation" : {
+      "comment" : "The conversation-messages widget's name, used in the gallery somebody picks widgets from and as the heading above the messages when no conversation is configured. The heading is drawn in capitals, which the app applies itself, so translate this in sentence case.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterhaltung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversation"
+          }
+        }
+      }
+    },
+    "The latest messages of one of your Nextcloud Talk conversations." : {
+      "comment" : "The conversation-messages widget's description in the gallery somebody picks widgets from.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die neuesten Nachrichten einer deiner Nextcloud-Talk-Unterhaltungen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los últimos mensajes de una de tus conversaciones de Nextcloud Talk."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les derniers messages de l'une de tes conversations Nextcloud Talk."
+          }
+        }
+      }
+    },
+    "No messages yet" : {
+      "comment" : "Headline of the conversation-messages widget when the configured conversation has no messages yet.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Nachrichten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay mensajes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore de messages"
+          }
+        }
+      }
+    },
+    "Messages sent in this conversation will show up here." : {
+      "comment" : "Sentence under the conversation-messages widget's 'No messages yet' headline.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nachrichten, die in dieser Unterhaltung gesendet werden, erscheinen hier."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los mensajes enviados en esta conversación aparecerán aquí."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les messages envoyés dans cette conversation apparaîtront ici."
+          }
+        }
+      }
+    },
+    "Conversation unavailable" : {
+      "comment" : "Headline of the conversation-messages widget when its configured conversation no longer answers.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterhaltung nicht verfügbar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversación no disponible"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversation indisponible"
+          }
+        }
+      }
+    },
+    "It may have been deleted, or you no longer take part in it." : {
+      "comment" : "Sentence under the conversation-messages widget's 'Conversation unavailable' headline.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Möglicherweise wurde sie gelöscht oder du nimmst nicht mehr an ihr teil."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puede que se haya eliminado, o que ya no participes en ella."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elle a peut-être été supprimée, ou tu n'y participes plus."
+          }
+        }
+      }
+    },
+    "Message deleted" : {
+      "comment" : "A message the server has deleted since it was sent, drawn in the widget in place of the text, which is no longer shown.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nachricht gelöscht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensaje eliminado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message supprimé"
+          }
+        }
+      }
+    },
+    "Nextcloud Talk Conversation" : {
+      "comment" : "The name of the conversation value type in the widget's configuration picker.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nextcloud-Talk-Unterhaltung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversación de Nextcloud Talk"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversation Nextcloud Talk"
+          }
+        }
+      }
+    },
+    "Conversation in Nextcloud Talk" : {
+      "comment" : "The subtitle under a conversation's name in the widget's configuration picker.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterhaltung in Nextcloud Talk"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversación en Nextcloud Talk"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversation dans Nextcloud Talk"
+          }
+        }
+      }
+    },
+    "Show conversation" : {
+      "comment" : "The title of the intent configuring a conversation-messages widget instance. It is never listed anywhere, because the intent is not discoverable.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterhaltung anzeigen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar la conversación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher la conversation"
+          }
+        }
+      }
+    },
+    "The Talk conversation whose latest messages the widget shows." : {
+      "comment" : "The description of the conversation parameter in the widget's configuration.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Talk-Unterhaltung, deren neueste Nachrichten das Widget zeigt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La conversación de Talk cuyos últimos mensajes muestra el widget."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La conversation Talk dont le widget affiche les derniers messages."
+          }
+        }
+      }
     }
   },
   "version" : "1.2"

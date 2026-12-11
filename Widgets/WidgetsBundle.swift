@@ -11,5 +11,6 @@ struct WidgetsBundle: WidgetBundle {
     var body: some Widget {
         ActivityWidget()
         ConversationsWidget()
+        ConversationMessagesWidget()
     }
 }
