@@ -57,11 +57,12 @@ struct ConversationMessagesWidgetView: View {
 
             // The content is hard-bounded to the height the header and the footnote leave, rather than merely
             // flexible: a flexible frame still lays out by ideal size once the list is taller than the space
-            // left, which is what pushed the header out of the card. Bounded, the rows start at the top of
-            // the area with the free space below a short list, and a long one is cropped at the bottom.
+            // left, which is what pushed the header out of the card. Bounded and bottom-aligned, a short
+            // list sits at the bottom edge with the free space above it, so the latest message is always the
+            // one in view, and a long one is cropped at the top.
             GeometryReader { geometry in
                 content(style)
-                    .frame(width: geometry.size.width, height: geometry.size.height, alignment: .topLeading)
+                    .frame(width: geometry.size.width, height: geometry.size.height, alignment: .bottomLeading)
                     .clipped()
             }
 
@@ -90,14 +91,16 @@ struct ConversationMessagesWidgetView: View {
         switch entry.content {
             case let .feed(rows):
                 // Reversed, because the rows arrive newest first and the latest message belongs at the bottom,
-                // as in the conversation itself. The rows keep their natural height and stay at the top, with
-                // the empty space below them, so a short list reads as a short list rather than as rows
-                // stretched to fill the card. The spacing is the same between every pair, which is what makes
-                // the list read as one.
+                // as in the conversation itself. The spacer pushes a short list down to the bottom edge, so the
+                // latest message is always in view and the free space stays above the list; a long one is
+                // cropped at the top. The spacing is the same between every pair, which is what makes the
+                // list read as one.
                 VStack(alignment: .leading, spacing: rowSpacing) {
                     ForEach(rows.reversed()) { row in
                         ConversationMessageRowView(row: row, layout: rowLayout, showsTime: showsTime, style: style)
                     }
+
+                    Spacer(minLength: 0)
                 }
                 // The design dims a stale list rather than replacing it, so the rows stay exactly where they were and
                 // only their weight changes.
@@ -137,10 +140,8 @@ struct ConversationMessagesWidgetView: View {
         }
     }
 
-    /// `rowSpacing` is the vertical padding between two messages, the same at every scale so the list keeps one rhythm.
-    private var rowSpacing: CGFloat {
-        rowLayout == .compact ? 6 : 8
-    }
+    /// `rowSpacing` is the vertical padding between two messages, the same at every size so the list keeps one rhythm.
+    private let rowSpacing: CGFloat = 8
 
     /// `footnote(_:)` is the dim line at the foot of the card, which only a stale list has: it says when its rows were last true, because rows with no date on them would simply read as current.
     private func footnote(_ style: ActivityStyle) -> Text? {
@@ -157,17 +158,13 @@ struct ConversationMessagesWidgetView: View {
             .foregroundStyle(style.warning) as Text
     }
 
-    /// `rowCount` is how many rows this size holds, taken from the design's cards, the same as the conversations widget's.
-    private var rowCount: Int {
-        family == .systemLarge ? 10 : 3
-    }
+    /// `rowCount` is how many rows the widget holds, the same at every size: the list is bottom-aligned and cropped at the top, so a small card simply shows the latest few of the same ten.
+    private let rowCount = 10
 
-    /// `rowLayout` is the scale this size draws its rows at, the same rule the conversations widget's rows follow.
-    private var rowLayout: ActivityRowView.Layout {
-        family == .systemLarge ? .regular : .compact
-    }
+    /// `rowLayout` is the scale the rows are drawn at, the same at every size as well.
+    private let rowLayout: ActivityRowView.Layout = .regular
 
-    /// `showsTime` is whether a row trails when the message was sent, which is a matter of width rather than of height.
+    /// `showsTime` is whether a row trails when the message was sent. The small card is about half a line wide, and the time there would be taken out of the message, so it stays hidden there; every larger card has the room.
     private var showsTime: Bool {
         family != .systemSmall
     }
