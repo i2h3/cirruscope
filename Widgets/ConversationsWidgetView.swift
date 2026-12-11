@@ -45,7 +45,6 @@ struct ConversationsWidgetView: View {
                 title: Text("Conversations", comment: "The widget's name, used both in the gallery somebody picks widgets from and as the heading above the conversations it lists. The heading is drawn in capitals, which the app applies itself, so translate this in sentence case — and as a word rather than a transliteration."),
                 style: style,
                 isProminent: entry.content != .empty,
-                isStale: entry.isStale,
                 size: headerSize
             )
 
@@ -125,6 +124,14 @@ struct ConversationsWidgetView: View {
 
         guard entry.isStale else {
             return nil
+        }
+
+        // The small card carries only the one fact that fits: that the server could not be reached. When the rows
+        // were last read is dropped there, being too wide to sit under the heading.
+        if family == .systemSmall {
+            return Text("Can't reach server", comment: "Footnote on the small widget when the server could not be reached, so what is shown is older than it should be. The longer form, which also says when it was last read, does not fit the small card.")
+                .font(.system(size: 8.5))
+                .foregroundStyle(style.warning) as Text
         }
 
         return Text("Can't reach server · shown \(fetchedAt, format: .relative(presentation: .numeric, unitsStyle: .narrow))", comment: "Footnote on the widget when the server could not be reached, so the list shown is older than it should be. The placeholder is how long ago it was read.")

@@ -485,29 +485,6 @@
         }
       }
     },
-    "Stale" : {
-      "comment" : "Marks the widget's activity list as older than it should be, because the server could not be reached. Drawn in capitals, which the app applies itself, so translate this in sentence case.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Veraltet"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obsoleta"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obsolète"
-          }
-        }
-      }
-    },
     "The login credentials could not be stored in the keychain (status %d)." : {
       "comment" : "Error shown when storing credentials in the keychain failed; the placeholder is the numeric OSStatus.",
       "localizations" : {
@@ -987,6 +964,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La conversation Talk dont le widget affiche les derniers messages."
+          }
+        }
+      }
+    },
+    "Can't reach server" : {
+      "comment" : "Footnote on the small widget when the server could not be reached, so what is shown is older than it should be. The longer form, which also says when it was last read, does not fit the small card.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server nicht erreichbar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servidor no disponible"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serveur injoignable"
           }
         }
       }
