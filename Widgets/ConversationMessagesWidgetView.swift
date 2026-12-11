@@ -89,11 +89,13 @@ struct ConversationMessagesWidgetView: View {
     private func content(_ style: ActivityStyle) -> some View {
         switch entry.content {
             case let .feed(rows):
-                // The rows keep their natural height and stay at the top, with the empty space below them, so a
-                // short list reads as a short list rather than as rows stretched to fill the card. The spacing is
-                // the same between every pair, which is what makes the list read as one.
+                // Reversed, because the rows arrive newest first and the latest message belongs at the bottom,
+                // as in the conversation itself. The rows keep their natural height and stay at the top, with
+                // the empty space below them, so a short list reads as a short list rather than as rows
+                // stretched to fill the card. The spacing is the same between every pair, which is what makes
+                // the list read as one.
                 VStack(alignment: .leading, spacing: rowSpacing) {
-                    ForEach(rows) { row in
+                    ForEach(rows.reversed()) { row in
                         ConversationMessageRowView(row: row, layout: rowLayout, showsTime: showsTime, style: style)
                     }
                 }
