@@ -78,7 +78,7 @@ extension ConversationMessageRow {
             ConversationMessageRow(id: "110", actor: "Anja Kranz", text: "The new icons are in the shared folder", timestamp: .now.addingTimeInterval(-240)),
             ConversationMessageRow(id: "109", actor: "Marcel Durand", text: "Alice Adams check the release notes before the release", timestamp: .now.addingTimeInterval(-720)),
             ConversationMessageRow(id: "108", actor: "Lena Hoff", text: "Budget review moved to Thursday, 10:00 in the big room", timestamp: .now.addingTimeInterval(-2460)),
-            ConversationMessageRow(id: "107", actor: "", text: "Lena Hoff created the conversation", timestamp: .now.addingTimeInterval(-3600)),
+            ConversationMessageRow(id: "107", actor: "", text: "Lena Hoff created the conversation", timestamp: .now.addingTimeInterval(-3600), isSystemMessage: true),
             ConversationMessageRow(id: "106", actor: "Anja Kranz", text: nil, timestamp: .now.addingTimeInterval(-5400), isDeleted: true),
             ConversationMessageRow(id: "105", actor: "Tomás Rivas", text: "contract-final.pdf", timestamp: .now.addingTimeInterval(-7200)),
             ConversationMessageRow(id: "104", actor: "Marcel Durand", text: "See you there", timestamp: .now.addingTimeInterval(-9000)),

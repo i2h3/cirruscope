@@ -82,10 +82,12 @@ struct ConversationMessagesWidgetView: View {
     private func content(_ style: ActivityStyle) -> some View {
         switch entry.content {
             case let .feed(rows):
-                VStack(spacing: 0) {
-                    ForEach(0 ..< rowCount, id: \.self) { index in
-                        feedRow(rows, at: index, style: style)
-                            .frame(maxHeight: .infinity)
+                // The rows keep their natural height and stay at the top, with the empty space below them, so a
+                // short list reads as a short list rather than as rows stretched to fill the card. The spacing is
+                // the same between every pair, which is what makes the list read as one.
+                VStack(alignment: .leading, spacing: rowSpacing) {
+                    ForEach(rows) { row in
+                        ConversationMessageRowView(row: row, layout: rowLayout, showsTime: showsTime, style: style)
                     }
                 }
                 // The design dims a stale list rather than replacing it, so the rows stay exactly where they were and
@@ -126,14 +128,9 @@ struct ConversationMessagesWidgetView: View {
         }
     }
 
-    /// `feedRow(_:at:style:)` is the row belonging to one of the card's slots, or the empty space where a shorter list has none, drawn exactly as the conversations widget's feed slots are.
-    @ViewBuilder
-    private func feedRow(_ rows: [ConversationMessageRow], at index: Int, style: ActivityStyle) -> some View {
-        if index < rows.count {
-            ConversationMessageRowView(row: rows[index], layout: rowLayout, showsTime: showsTime, style: style)
-        } else {
-            Color.clear
-        }
+    /// `rowSpacing` is the vertical padding between two messages, the same at every scale so the list keeps one rhythm.
+    private var rowSpacing: CGFloat {
+        rowLayout == .compact ? 6 : 8
     }
 
     /// `footnote(_:)` is the dim line at the foot of the card, which only a stale list has: it says when its rows were last true, because rows with no date on them would simply read as current.

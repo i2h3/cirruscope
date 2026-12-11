@@ -23,13 +23,17 @@ struct ConversationMessageRow: Identifiable, Hashable, Codable, Sendable {
     /// `isDeleted` is whether the server has deleted the message since it was sent, which the row draws as a placeholder line rather than as text.
     let isDeleted: Bool
 
-    /// `init(id:actor:text:timestamp:isDeleted:)` builds a row from its parts.
-    init(id: String, actor: String, text: String?, timestamp: Date, isDeleted: Bool = false) {
+    /// `isSystemMessage` is whether the message is a system message, such as "Lena Hoff created the conversation", which the row draws in the dimmer style rather than as a sender's message.
+    let isSystemMessage: Bool
+
+    /// `init(id:actor:text:timestamp:isDeleted:isSystemMessage:)` builds a row from its parts.
+    init(id: String, actor: String, text: String?, timestamp: Date, isDeleted: Bool = false, isSystemMessage: Bool = false) {
         self.id = id
         self.actor = actor
         self.text = text
         self.timestamp = timestamp
         self.isDeleted = isDeleted
+        self.isSystemMessage = isSystemMessage
     }
 
     /// `init(_:)` prepares one message the server listed for drawing, its placeholders resolved to the parameters' names.
@@ -39,7 +43,8 @@ struct ConversationMessageRow: Identifiable, Hashable, Codable, Sendable {
             actor: message.actorDisplayName,
             text: message.isDeleted ? nil : ConversationRow.preview(ofMessage: message.message, parameters: message.messageParameters.mapValues(\.name)),
             timestamp: message.timestamp,
-            isDeleted: message.isDeleted
+            isDeleted: message.isDeleted,
+            isSystemMessage: message.systemMessage.isEmpty == false
         )
     }
 }

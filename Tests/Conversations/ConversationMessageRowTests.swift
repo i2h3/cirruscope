@@ -27,10 +27,19 @@ struct ConversationMessageRowTests {
     }
 
     @Test
-    func `A system message carries no actor`() {
-        let row = ConversationMessageRow(id: "99", actor: "", text: "Lena Hoff created the conversation", timestamp: Date(timeIntervalSince1970: 100))
+    func `A system message carries no actor and is marked as one`() {
+        let row = ConversationMessageRow(id: "99", actor: "", text: "Lena Hoff created the conversation", timestamp: Date(timeIntervalSince1970: 100), isSystemMessage: true)
 
         #expect(row.actor.isEmpty)
+        #expect(row.isSystemMessage == true)
+        #expect(row.isDeleted == false)
+    }
+
+    @Test
+    func `A plain message is not marked as a system message`() {
+        let row = ConversationMessageRow(id: "101", actor: "Anja Kranz", text: "See you at nine", timestamp: Date(timeIntervalSince1970: 100))
+
+        #expect(row.isSystemMessage == false)
     }
 
     @Test
