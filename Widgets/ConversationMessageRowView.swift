@@ -33,6 +33,10 @@ struct ConversationMessageRowView: View {
                     .fixedSize()
             }
         }
+        // Fixed vertically, so the row keeps its ideal height of up to two lines: a Text with a line limit is
+        // flexible, and in the short message area of a small or medium card the stack would otherwise compress
+        // every row to a single line rather than crop the list at the top.
+        .fixedSize(horizontal: false, vertical: true)
         // One row is one thing to hear, in the order it is drawn: who sent the message, what it says, when it was sent.
         .accessibilityElement(children: .combine)
     }
