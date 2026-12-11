@@ -72,13 +72,19 @@ struct ConversationMessagesWidget: Widget {
 }
 
 extension ConversationMessageRow {
-    /// `previewRows` is the sample feed the previews draw, newest first as the server answers.
+    /// `previewRows` is the sample feed the previews draw, newest first as the server answers, one row per slot the largest card holds.
     static var previewRows: [ConversationMessageRow] {
         [
-            ConversationMessageRow(id: "101", actor: "Anja Kranz", text: "The new icons are in the shared folder", timestamp: .now.addingTimeInterval(-240)),
-            ConversationMessageRow(id: "100", actor: "Marcel Durand", text: "Alice Adams check the release notes", timestamp: .now.addingTimeInterval(-720)),
-            ConversationMessageRow(id: "99", actor: "", text: "Lena Hoff created the conversation", timestamp: .now.addingTimeInterval(-2460)),
-            ConversationMessageRow(id: "98", actor: "Anja Kranz", text: nil, timestamp: .now.addingTimeInterval(-3600), isDeleted: true),
+            ConversationMessageRow(id: "110", actor: "Anja Kranz", text: "The new icons are in the shared folder", timestamp: .now.addingTimeInterval(-240)),
+            ConversationMessageRow(id: "109", actor: "Marcel Durand", text: "Alice Adams check the release notes before the release", timestamp: .now.addingTimeInterval(-720)),
+            ConversationMessageRow(id: "108", actor: "Lena Hoff", text: "Budget review moved to Thursday, 10:00 in the big room", timestamp: .now.addingTimeInterval(-2460)),
+            ConversationMessageRow(id: "107", actor: "", text: "Lena Hoff created the conversation", timestamp: .now.addingTimeInterval(-3600)),
+            ConversationMessageRow(id: "106", actor: "Anja Kranz", text: nil, timestamp: .now.addingTimeInterval(-5400), isDeleted: true),
+            ConversationMessageRow(id: "105", actor: "Tomás Rivas", text: "contract-final.pdf", timestamp: .now.addingTimeInterval(-7200)),
+            ConversationMessageRow(id: "104", actor: "Marcel Durand", text: "See you there", timestamp: .now.addingTimeInterval(-9000)),
+            ConversationMessageRow(id: "103", actor: "Lena Hoff", text: "Thanks, that answers my question about the API limits", timestamp: .now.addingTimeInterval(-86400)),
+            ConversationMessageRow(id: "102", actor: "Anja Kranz", text: "Photos from the trip are uploaded now", timestamp: .now.addingTimeInterval(-90000)),
+            ConversationMessageRow(id: "101", actor: "Marcel Durand", text: "Sounds good", timestamp: .now.addingTimeInterval(-172_800)),
         ]
     }
 }

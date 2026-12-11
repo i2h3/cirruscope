@@ -3,9 +3,9 @@
 
 import SwiftUI
 
-/// `ConversationMessageRowView` is one line of the conversation-messages widget: who sent the message with what it says beneath the name, and how long ago.
+/// `ConversationMessageRowView` is one line of the conversation-messages widget: who sent the message and what it says, joined on one wrapping line, and how long ago.
 ///
-/// A system message has no actor, and draws as the text alone. A deleted message draws a placeholder line instead of the text the server no longer stands behind.
+/// Actor and text share one `Text` so the line wraps as a single paragraph, which is what makes the card's width do double duty; the actor part keeps the bold weight and primary colour, the text the secondary colour, both at the same size. A system message has no actor, and draws as the text alone. A deleted message draws a placeholder instead of the text the server no longer stands behind.
 struct ConversationMessageRowView: View {
     /// `row` is the message being drawn.
     let row: ConversationMessageRow
@@ -23,26 +23,25 @@ struct ConversationMessageRowView: View {
     var body: some View {
         HStack(spacing: layout == .compact ? 7 : 9) {
             VStack(alignment: .leading, spacing: 0) {
-                if row.actor.isEmpty == false {
-                    Text(verbatim: row.actor)
-                        .font(.system(size: layout == .compact ? 10.5 : 11.5, weight: .semibold))
-                        .foregroundStyle(style.primaryText)
-                        .lineLimit(1)
-                        .truncationMode(.tail)
-                }
-
                 if row.isDeleted {
                     Text("Message deleted", comment: "A message the server has deleted since it was sent, drawn in the widget in place of the text, which is no longer shown.")
-                        .font(.system(size: layout == .compact ? 9 : 9.5))
+                        .font(.system(size: fontSize))
                         .italic()
                         .foregroundStyle(style.secondaryText)
-                        .lineLimit(1)
+                        .lineLimit(2)
+                        .truncationMode(.tail)
+                } else if let text = row.text, row.actor.isEmpty == false {
+                    // One Text for both parts, so the composite wraps as one paragraph: the actor keeps its
+                    // weight and colour, the message its colour, and both draw at the same size.
+                    (Text(verbatim: "\(row.actor) ").fontWeight(.semibold).foregroundStyle(style.primaryText) + Text(verbatim: text).foregroundStyle(style.secondaryText))
+                        .font(.system(size: fontSize))
+                        .lineLimit(2)
                         .truncationMode(.tail)
                 } else if let text = row.text {
                     Text(verbatim: text)
-                        .font(.system(size: layout == .compact ? 9 : 9.5))
+                        .font(.system(size: fontSize))
                         .foregroundStyle(style.secondaryText)
-                        .lineLimit(1)
+                        .lineLimit(2)
                         .truncationMode(.tail)
                 }
             }
@@ -58,5 +57,10 @@ struct ConversationMessageRowView: View {
         }
         // One row is one thing to hear, in the order it is drawn: who sent the message, what it says, when it was sent.
         .accessibilityElement(children: .combine)
+    }
+
+    /// `fontSize` is the size actor and text share, at this scale.
+    private var fontSize: CGFloat {
+        layout == .compact ? 10.5 : 11.5
     }
 }
