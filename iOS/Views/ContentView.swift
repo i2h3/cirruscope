@@ -50,5 +50,18 @@ struct ContentView: View {
             Self.logger.notice("Handing a Spotlight selection to the entity opener")
             EntityOpening.shared.open(request)
         }
+        // A tap on the conversations widget, which foregrounds the app and hands it the address to open.
+        // Resolved against the connected account's server by `WidgetTapRoute`, and handed to `EntityOpening` for the
+        // same reason the Spotlight selection above is: this view has no web view to load anything into, and on a
+        // cold launch there is not yet a screen that does.
+        .onOpenURL { url in
+            guard let request = WidgetTapRoute.request(for: url, serverAddress: store.account?.server) else {
+                Self.logger.notice("An address arrived that the widget did not send")
+                return
+            }
+
+            Self.logger.notice("Handing a widget tap to the entity opener")
+            EntityOpening.shared.open(request)
+        }
     }
 }

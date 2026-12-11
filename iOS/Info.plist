@@ -4,6 +4,17 @@
 <dict>
 	<key>AppGroupIdentifier</key>
 	<string>group.$(CIRRUSCOPE_BASE_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>$(CIRRUSCOPE_BUNDLE_NAME)</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>cirruscope</string>
+			</array>
+		</dict>
+	</array>
 	<key>AppStoreReviewURL</key>
 	<string>itms-apps://apps.apple.com/app/id$(CIRRUSCOPE_APP_STORE_ID)?action=write-review</string>
 	<key>ApplicationName</key>
@@ -12,10 +23,10 @@
 	<array>
 		<string>$(CIRRUSCOPE_NOTIFICATION_REFRESH_TASK_IDENTIFIER)</string>
 	</array>
-    <key>KeychainServiceIdentifier</key>
-    <string>$(CIRRUSCOPE_KEYCHAIN_SERVICE_IDENTIFIER)</string>
+	<key>KeychainServiceIdentifier</key>
+	<string>$(CIRRUSCOPE_KEYCHAIN_SERVICE_IDENTIFIER)</string>
 	<key>MinimumSupportedNextcloudMajorVersion</key>
-    <string>$(CIRRUSCOPE_MINIMUM_SUPPORTED_NEXTCLOUD_MAJOR_VERSION)</string>
+	<string>$(CIRRUSCOPE_MINIMUM_SUPPORTED_NEXTCLOUD_MAJOR_VERSION)</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>

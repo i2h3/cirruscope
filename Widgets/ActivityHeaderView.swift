@@ -3,47 +3,28 @@
 
 import SwiftUI
 
-/// `ActivityHeaderView` is the line every size of the widget opens with: the app's mark, the word `ACTIVITY`, and a marker when the feed is stale.
+/// `ActivityHeaderView` is the line every size of a widget opens with: the widget's name in capitals.
+///
+/// Shared by the activity and the conversations widget, which differ only in the word drawn. A stale feed says so in the footnote rather than here: a second label beside the heading collides with it on the small card, and the footnote already says the server could not be reached.
 struct ActivityHeaderView: View {
+    /// `title` is the widget's name, drawn in capitals by the view itself, so translated in sentence case.
+    let title: Text
+
     /// `style` is the resolved appearance to draw in.
     let style: ActivityStyle
 
     /// `isProminent` is whether the wordmark is drawn in the accent colour, which the design reserves for a widget that has something to say.
     var isProminent: Bool = true
 
-    /// `isStale` adds the marker the design gives a feed that could not be refreshed.
-    var isStale: Bool = false
-
     /// `size` is the scale the header is drawn at, which the design grows from 15 points on macOS to 18 on the large card. The wordmark and its tracking are sized from it.
     var size: CGFloat = 16
 
     /// `body` draws the header.
     var body: some View {
-        HStack(spacing: 3) {
-            Text("Activity", comment: "The widget's name, used both in the gallery somebody picks widgets from and as the heading above the activity it lists. The heading is drawn in capitals, which the app applies itself, so translate this in sentence case — and as a word rather than a transliteration.")
-                .font(.system(size: size * 0.6, weight: .bold))
-                .kerning(size * 0.08)
-                .foregroundStyle(headingStyle)
-                .textCase(.uppercase)
-
-            if isStale {
-                Spacer(minLength: 4)
-
-                Text("Stale", comment: "Marks the widget's activity list as older than it should be, because the server could not be reached. Drawn in capitals, which the app applies itself, so translate this in sentence case.")
-                    .font(.system(size: size * 0.6, weight: .semibold))
-                    .kerning(size * 0.08)
-                    .foregroundStyle(style.warning)
-                    .textCase(.uppercase)
-            }
-        }
-    }
-
-    /// `headingStyle` is the accent for a widget with something to show, the warning colour for a stale one, and the dimmest grey for one with nothing.
-    private var headingStyle: AnyShapeStyle {
-        if isStale {
-            return AnyShapeStyle(style.warning)
-        }
-
-        return isProminent ? AnyShapeStyle(style.accent) : style.quaternaryText
+        title
+            .font(.system(size: size * 0.6, weight: .bold))
+            .kerning(size * 0.08)
+            .foregroundStyle(isProminent ? AnyShapeStyle(style.accent) : style.quaternaryText)
+            .textCase(.uppercase)
     }
 }

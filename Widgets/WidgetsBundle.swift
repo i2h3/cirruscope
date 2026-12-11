@@ -10,5 +10,7 @@ struct WidgetsBundle: WidgetBundle {
     /// `body` lists the widgets on offer, in the order the widget gallery presents them.
     var body: some Widget {
         ActivityWidget()
+        ConversationsWidget()
+        ConversationMessagesWidget()
     }
 }

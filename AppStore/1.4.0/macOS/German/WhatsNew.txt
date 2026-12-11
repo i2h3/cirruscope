@@ -1,0 +1,2 @@
+• Neu: ein Unterhaltungen-Widget, das deine zuletzt aktiven Nextcloud-Talk-Unterhaltungen auflistet, ungelesene Nachrichten und Erwähnungen anzeigt und beim Antippen Talk in Cirruscope öffnet
+• Neu: ein Unterhaltungs-Widget, das die neuesten Nachrichten einer von dir gewählten Talk-Unterhaltung zeigt und beim Antippen diese Unterhaltung in Cirruscope öffnet

@@ -1,0 +1,27 @@
+MISE À JOUR D'ABORD
+
+Installe-la par-dessus une 1.2.1 où tu es connecté. Tu devrais rester connecté, avec tes raccourcis clavier et tes réglages d'apparence intacts.
+
+NOUVEAUTÉS
+
+- Recherche dans la page actuelle avec ⌘F dans le panneau de recherche flottant du Mac, et passage d'un résultat à l'autre avec ⌘G et ⇧⌘G. Répète ⌘F quand la recherche propre d'une app a le focus pour ouvrir la recherche de cette app, et ⌘K pour ouvrir la recherche de l'en-tête Nextcloud, même quand un champ de texte de la page a le focus (⌘K à partir de Nextcloud 35).
+- Ton nom et ta photo de profil Nextcloud dans Réglages… > Général.
+- Les notifications Nextcloud affichées sans fenêtre ouverte sont désormais groupées selon l'app Nextcloud dont elles proviennent ; les ignorer dans Nextcloud les retire du centre de notifications.
+- « Évaluer Cirruscope… » dans le menu Aide.
+
+CORRECTIONS
+
+- macOS ne refuse plus d'ouvrir une app téléchargée dans Cirruscope.
+- Le menu contextuel d'un lien ne propose plus « Ouvrir le lien » et « Télécharger le fichier lié », et celui d'une page plus « Précédent », « Suivant » et « Recharger ».
+- La pastille du Dock et les notifications Nextcloud apparaissent désormais dès la connexion.
+- La barre latérale de l'app n'atteint plus le bord supérieur de la fenêtre quand le visualiseur Nextcloud s'ouvre avec la barre latérale affichée.
+
+À VÉRIFIER AUSSI
+
+- La connexion et la déconnexion, y compris à une adresse sans serveur.
+- Les téléchargements (Fenêtre > Téléchargements), y compris l'ouverture d'une app téléchargée.
+- Les notifications dans le centre de notifications et sur l'icône du Dock, aussi sur un serveur qui en reçoit beaucoup.
+- La barre latérale et le visualiseur Nextcloud : ouvre un fichier avec la barre latérale affichée.
+- ⌘F et ⌘K dans différentes apps Nextcloud, sur Nextcloud 35 ou plus récent comme sur les versions plus anciennes.
+
+Tes retours via TestFlight sont les bienvenus ! Merci d'indiquer la version de ton serveur Nextcloud.

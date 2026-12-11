@@ -58,6 +58,11 @@ struct iOSApp: App {
         switch phase {
             case .active:
                 Self.logger.notice("The app became active\(self.store.account == nil ? " with no account configured" : "", privacy: .public)")
+                // First, so the rest of this activation sees the world the reset left behind: with no account, `arm()` withdraws the background request and the notification monitor stops itself.
+                AppReset.performIfRequested(using: .standard) {
+                    store.logout()
+                }
+
                 arm()
                 store.startNotificationMonitor()
 
@@ -93,6 +98,8 @@ struct iOSApp: App {
             return
         }
 
-        NotificationRefreshTask.submitRequest(reason: "scene phase")
+        Task {
+            await NotificationRefreshTask.submitRequest(reason: "scene phase")
+        }
     }
 }

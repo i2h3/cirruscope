@@ -4,6 +4,7 @@
 import Foundation
 import os
 import UserNotifications
+import WidgetKit
 
 /// `ServerNotificationDispatcher` acts on one fetch of the server's notifications in Notification Center: it admits the answer to the record, withdraws what the server no longer lists, and posts what is new.
 enum ServerNotificationDispatcher {
@@ -64,6 +65,11 @@ enum ServerNotificationDispatcher {
     /// A Keychain that cannot be read says nothing about a sign-out, so it takes nothing back.
     static func takesBack(posted: Int, admission: RefreshAdmission) -> Bool {
         posted > 0 && admission != .admitted && admission != .keychainUnreadable
+    }
+
+    /// `includesTalkMessage(_:)` reports whether `items` contains a notification the Talk app raised, which is what an unread Talk message arrives as. The conversations widget is reloaded whenever a fetch lists one, so its unread badges are redrawn from a fresh conversation list rather than waiting out the widget's own refresh interval.
+    static func includesTalkMessage(_ items: [ServerNotificationTransferObject]) -> Bool {
+        items.contains { $0.app == ConversationWebRoute.appID }
     }
 
     /// `issueTicket()` takes the next place in the order of fetches, which a caller does before it fetches.
@@ -132,6 +138,13 @@ enum ServerNotificationDispatcher {
             ledger.clear(ifRecordedFor: ServerNotificationRecipient(account))
             logger.notice("The account signed out while its notifications were being posted; took back \(posted.count, privacy: .public) (\(reason))")
             return .notSignedIn
+        }
+
+        // Whether the fetch was a poll or a push, a Talk notification in it means some conversation's unread state
+        // just moved, so the conversations widget is asked to redraw now; its timeline fetches the rooms afresh.
+        if includesTalkMessage(items) {
+            logger.notice("The fetch listed a Talk notification; asking the widgets to redraw (\(reason))")
+            WidgetCenter.shared.reloadAllTimelines()
         }
 
         if plan.isBaseline {

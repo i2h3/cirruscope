@@ -1,0 +1,27 @@
+ZUERST AKTUALISIEREN
+
+Installiere über Version 1.2.1, in der du angemeldet bist. Du solltest angemeldet bleiben, und deine Tastaturkurzbefehle und Darstellungseinstellungen sollten erhalten bleiben.
+
+NEU
+
+- Durchsuche die aktuelle Seite mit ⌘F im eigenen schwebenden Suchfeld des Mac und springe mit ⌘G sowie ⇧⌘G durch die Treffer. Drückst du ⌘F erneut, während die eigene Suche einer App fokussiert ist, öffnet sich die Suche dieser App; mit ⌘K öffnest du die Suche in der Nextcloud-Kopfzeile, auch wenn ein Textfeld der Seite fokussiert ist (⌘K ab Nextcloud 35).
+- Dein Nextcloud-Name und dein Profilbild unter Einstellungen… > Allgemein.
+- Nextcloud-Benachrichtigungen, die ohne geöffnetes Fenster angezeigt werden, sind jetzt nach der Nextcloud-App gruppiert, aus der sie stammen; verwirfst du eine in Nextcloud, wird sie aus der Mitteilungszentrale entfernt.
+- „Cirruscope bewerten…“ im Menü „Hilfe“.
+
+BEHOBEN
+
+- macOS weigert sich nicht mehr, eine in Cirruscope heruntergeladene App zu öffnen.
+- Das Kontextmenü eines Links bietet nicht mehr „Link öffnen“ und „Verknüpfte Datei laden“, das einer Seite nicht mehr „Zurück“, „Vorwärts“ und „Neu laden“.
+- Das Kennzeichen auf dem Symbol im Dock und Nextcloud-Benachrichtigungen erscheinen jetzt direkt nach der Anmeldung.
+- Die Seitenleiste rückt nicht mehr bis an den oberen Rand des Fensters, wenn der Nextcloud-Viewer bei gezeigter Seitenleiste geöffnet wird.
+
+BITTE AUCH PRÜFEN
+
+- Anmelden und Abmelden, auch mit einer Adresse, hinter der kein Server steht.
+- Downloads (Fenster > Downloads), einschließlich des Öffnens einer heruntergeladenen App.
+- Mitteilungen in der Mitteilungszentrale und auf dem Symbol im Dock, auch auf einem Server mit vielen Mitteilungen.
+- Die Seitenleiste und den Nextcloud-Viewer: Öffne eine Datei bei gezeigter Seitenleiste.
+- ⌘F und ⌘K in verschiedenen Nextcloud-Apps, auf Nextcloud 35 oder neuer ebenso wie auf älteren Versionen.
+
+Feedback über TestFlight ist herzlich willkommen! Bitte nenne dabei deine Nextcloud-Serverversion.

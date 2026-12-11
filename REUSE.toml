@@ -107,6 +107,7 @@ path = [
     "iOS/AppShortcuts.xcstrings",
     "iOS/Info.plist",
     "iOS/InfoPlist.xcstrings",
+    "iOS/LaunchScreen.storyboard",
     "iOS/Localizable.xcstrings",
     "macOS/AppShortcuts.xcstrings",
     "macOS/Base.lproj/Main.storyboard",
