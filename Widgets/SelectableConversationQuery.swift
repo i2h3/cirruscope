@@ -7,7 +7,7 @@ import os
 
 /// `SelectableConversationQuery` supplies `SelectableConversation` values to the widget's configuration picker: it enumerates the Talk conversations of the connected account, resolves tokens back to values, and matches them by name.
 ///
-/// The conversations come from the saved feed when it has any, and from a fetch when it does not, because the picker runs in the widget extension, where the app's own store is not compiled, and a picker over an empty list is a picker the user cannot use. The feed is the list the conversations widget last drew, which is the same list most recently active first.
+/// The conversations come from a fresh fetch of the server's full list, falling back to the saved feed when the server cannot be reached, because the picker runs in the widget extension, where the app's own store is not compiled, and a picker over an empty list is a picker the user cannot use. The list is most recently active first, the same order the conversations widget and Spotlight use.
 struct SelectableConversationQuery: EntityQuery, EntityStringQuery, EnumerableEntityQuery {
     /// `logger` records query activity under the `SelectableConversationQuery` category.
     private static let logger = Logger(for: SelectableConversationQuery.self)
@@ -41,16 +41,15 @@ struct SelectableConversationQuery: EntityQuery, EntityStringQuery, EnumerableEn
         await Self.all().filter { $0.name.localizedCaseInsensitiveContains(string) }
     }
 
-    /// `all()` is the conversations to pick from: the saved feed's rows when it has any, otherwise a fresh fetch.
+    /// `all()` is the conversations to pick from: a fresh fetch of the full list, which is every conversation the account takes part in, falling back to the saved feed when the server cannot be reached.
+    ///
+    /// The saved feed alone is not enough: the conversations widget stores only the rows it draws, so a picker over it could never offer the rest, including conversations Spotlight already indexes.
     private static func all() async -> [SelectableConversation] {
-        if let rows = ConversationFeedStore.load()?.rows, rows.isEmpty == false {
-            return rows.map(SelectableConversation.init)
+        switch await RecentConversations.fetch(reason: "widget configuration") {
+            case let .fetched(rows, _):
+                rows.map(SelectableConversation.init)
+            case .noAccount, .endpointUnavailable, .credentialsRejected, .cancelled, .unreachable:
+                ConversationFeedStore.load()?.rows.map(SelectableConversation.init) ?? []
         }
-
-        guard case let .fetched(rows, _) = await RecentConversations.fetch(reason: "widget configuration") else {
-            return []
-        }
-
-        return rows.map(SelectableConversation.init)
     }
 }
