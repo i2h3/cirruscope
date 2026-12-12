@@ -72,7 +72,7 @@ struct ConversationMessagesTimelineProvider: AppIntentTimelineProvider {
     /// The two failures that carry over are the transient ones. An unreachable server and a cancelled refresh have learned nothing about what the conversation contains, so whatever was last known stays on screen, dimmed and dated. Everything else has learned something definite — there is no account, or the configured conversation no longer answers — and says so plainly, because a stale list under one of those would be a lie about why it is old.
     private static func entry(for conversation: SelectableConversation?) async -> ConversationMessagesEntry {
         guard let conversation, conversation.id.isEmpty == false else {
-            return ConversationMessagesEntry(date: .now, content: .noConversation)
+            return ConversationMessagesEntry(date: .now, content: .chooseConversation)
         }
 
         let token = conversation.id

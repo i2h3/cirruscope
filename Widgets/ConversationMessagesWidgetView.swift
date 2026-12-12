@@ -35,7 +35,8 @@ struct ConversationMessagesWidgetView: View {
                 }
 
                 return ConversationWebRoute.deepLink(forToken: token)
-            case .notSignedIn, .unavailable, .noConversation:
+            case .notSignedIn, .unavailable, .chooseConversation, .noConversation:
+                // None of these names a conversation to open, so the tap goes to the app behind the widget rather than to a conversation that is not there.
                 return ConversationWebRoute.talkDeepLink
             case .redacted:
                 return nil
@@ -124,6 +125,14 @@ struct ConversationMessagesWidgetView: View {
                 ActivityMessageView(
                     headline: "Talk unavailable",
                     message: "This server does not have its Talk app switched on.",
+                    style: style
+                )
+
+            case .chooseConversation:
+                ActivityMessageView(
+                    headline: "No conversation chosen",
+                    message: "Pick one by editing this widget.",
+                    callToAction: "Open Cirruscope",
                     style: style
                 )
 

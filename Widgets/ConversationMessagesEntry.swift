@@ -22,7 +22,10 @@ struct ConversationMessagesEntry: TimelineEntry {
         /// `unavailable` is an instance whose Talk app is absent or switched off.
         case unavailable
 
-        /// `noConversation` is a configured conversation the server no longer answers for, or no conversation configured at all.
+        /// `chooseConversation` is a widget instance no conversation has been picked for yet, which asks for one rather than claiming anything about a conversation.
+        case chooseConversation
+
+        /// `noConversation` is a configured conversation the server no longer answers for.
         case noConversation
 
         /// `redacted` is the first render and the redacted state the system asks for, which is drawn as bars rather than as text nobody should read as real.

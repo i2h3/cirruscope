@@ -501,6 +501,29 @@
         }
       }
     },
+    "No conversation chosen" : {
+      "comment" : "Headline of the conversation-messages widget when no conversation has been picked for it yet.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Unterhaltung gewählt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguna conversación elegida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune conversation choisie"
+          }
+        }
+      }
+    },
     "No file changes to show." : {
       "comment" : "The sentence beneath the widget's “All quiet” headline.",
       "localizations" : {
@@ -612,6 +635,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvre Cirruscope pour ajouter ton serveur Nextcloud."
+          }
+        }
+      }
+    },
+    "Pick one by editing this widget." : {
+      "comment" : "The sentence beneath the conversation-messages widget's “No conversation chosen” headline, telling the user where to pick a conversation.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle eine, indem du dieses Widget bearbeitest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige una editando este widget."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisis-en une en modifiant ce widget."
           }
         }
       }
