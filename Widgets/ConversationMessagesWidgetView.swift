@@ -144,7 +144,7 @@ struct ConversationMessagesWidgetView: View {
                 )
 
             case .redacted:
-                ActivityRedactedView(rowCount: rowCount, showsSubtitle: true, style: style)
+                ConversationMessagesRedactedView(rowCount: rowCount, style: style)
         }
     }
 
