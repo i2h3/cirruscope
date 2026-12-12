@@ -73,6 +73,11 @@ struct ConversationMessageRowView: View {
 
     /// `fontSize` is the size actor and text share, at this scale.
     private var fontSize: CGFloat {
+        Self.fontSize(for: layout)
+    }
+
+    /// `fontSize(for:)` is the size actor and text share at a scale, which other views drawing at the same scale size themselves from, so a line of text is measured once.
+    static func fontSize(for layout: ActivityRowView.Layout) -> CGFloat {
         layout == .compact ? 10.5 : 11.5
     }
 }
