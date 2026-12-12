@@ -55,7 +55,10 @@ struct ConversationMessageRowView: View {
             } else if let text = row.text, row.actor.isEmpty == false {
                 // One Text for both parts, so the composite wraps as one paragraph: the actor keeps its
                 // weight and colour, the message its colour, and both draw at the same size.
-                Text(verbatim: "\(row.actor) ").fontWeight(.semibold).foregroundStyle(style.primaryText) + Text(verbatim: text).foregroundStyle(style.secondaryText)
+                let actor = Text(verbatim: "\(row.actor) ").fontWeight(.semibold).foregroundStyle(style.primaryText)
+                let message = Text(verbatim: text).foregroundStyle(style.secondaryText)
+
+                Text("\(actor)\(message)")
             } else if let text = row.text {
                 Text(verbatim: text)
                     .foregroundStyle(style.secondaryText)
