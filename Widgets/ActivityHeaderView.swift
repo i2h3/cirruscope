@@ -26,5 +26,7 @@ struct ActivityHeaderView: View {
             .kerning(size * 0.08)
             .foregroundStyle(isProminent ? AnyShapeStyle(style.accent) : style.quaternaryText)
             .textCase(.uppercase)
+            // A conversation's name can be longer than the card is wide, and the headline must stay on one line, truncated at the trailing end rather than wrapped.
+            .lineLimit(1)
     }
 }
