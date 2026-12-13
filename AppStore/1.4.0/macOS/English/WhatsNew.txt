@@ -1,2 +1,3 @@
 • Introduced a Conversations widget that lists your recently active Nextcloud Talk conversations, badges unread messages and mentions, and opens Talk in Cirruscope when tapped
 • Added a Conversation widget that shows the latest messages of a Talk conversation you choose, and opens that conversation in Cirruscope when tapped
+• New small widget showing how many of your Nextcloud Talk messages are unread and in how many you were mentioned

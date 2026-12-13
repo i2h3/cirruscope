@@ -225,6 +225,29 @@
         }
       }
     },
+    "Cirruscope" : {
+      "comment" : "The application's own name, used as the unread-messages widget's gallery name and heading. Not translated.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cirruscope"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cirruscope"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cirruscope"
+          }
+        }
+      }
+    },
     "Conversation" : {
       "comment" : "The widget's name, used in the gallery somebody picks widgets from and as the heading above the messages it lists when no conversation is configured. The heading is drawn in capitals, which the app applies itself, so translate this in sentence case.\nThe widget's name, used in the gallery somebody picks widgets from. It shows one conversation rather than a list of them, hence the singular, and the heading is drawn in capitals, which the app applies itself, so translate this in sentence case.",
       "localizations" : {
@@ -382,6 +405,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elle a peut-être été supprimée, ou tu n'y participes plus."
+          }
+        }
+      }
+    },
+    "mention" : {
+      "comment" : "Label under the large mention count in the unread-messages widget, drawn in the accent colour. The singular key is used when the count is one.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erwähnung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mención"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mention"
+          }
+        }
+      }
+    },
+    "mentions" : {
+      "comment" : "Label under the large mention count in the unread-messages widget, drawn in the accent colour. The plural key is used when the count is more than one.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erwähnungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "menciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mentions"
           }
         }
       }
@@ -566,6 +635,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pas encore de messages"
+          }
+        }
+      }
+    },
+    "No unread messages" : {
+      "comment" : "The unread-messages widget when the account has no unread Talk message at all.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine ungelesenen Nachrichten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay mensajes sin leer"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun message non lu"
           }
         }
       }
@@ -1007,6 +1099,52 @@
         }
       }
     },
+    "unread message" : {
+      "comment" : "Label under the large unread count in the unread-messages widget. The singular key is used when the count is one.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ungelesene Nachricht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mensaje sin leer"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "message non lu"
+          }
+        }
+      }
+    },
+    "unread messages" : {
+      "comment" : "Label under the large unread count in the unread-messages widget. The plural key is used when the count is more than one.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ungelesene Nachrichten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mensajes sin leer"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "messages non lus"
+          }
+        }
+      }
+    },
     "You" : {
       "comment" : "Names the signed-in user as the person who acted, read aloud by VoiceOver in place of a name for your own activity. The server sends no name for it, and the design draws a figure in the circle rather than initials.",
       "localizations" : {
@@ -1049,6 +1187,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tes conversations Nextcloud Talk récentes."
+          }
+        }
+      }
+    },
+    "Your unread Nextcloud Talk messages and mentions." : {
+      "comment" : "The unread-messages widget's description in the gallery somebody picks widgets from.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine ungelesenen Nextcloud-Talk-Nachrichten und Erwähnungen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus mensajes de Nextcloud Talk sin leer y tus menciones."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tes messages Talk Nextcloud non lus et tes mentions."
           }
         }
       }

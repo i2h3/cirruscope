@@ -12,5 +12,6 @@ struct WidgetsBundle: WidgetBundle {
         ActivityWidget()
         ConversationsWidget()
         ConversationMessagesWidget()
+        UnreadMessagesWidget()
     }
 }
