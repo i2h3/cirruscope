@@ -63,9 +63,7 @@ struct UnreadMessagesWidgetView: View {
             case let .counts(unread, mentions):
                 VStack(alignment: .leading, spacing: 10) {
                     if unread == 0 {
-                        Text("No unread messages", comment: "The unread-messages widget when the account has no unread Talk message at all.")
-                            .font(.system(size: 12, weight: .semibold))
-                            .foregroundStyle(style.primaryText)
+                        countBlock(0, label: "No unread messages", labelColor: style.secondaryText, numberColor: style.primaryText)
                     } else {
                         countBlock(unread, label: unread == 1 ? "unread message" : "unread messages", labelColor: style.secondaryText, numberColor: style.primaryText)
 
