@@ -4,6 +4,17 @@
 <dict>
 	<key>AppGroupIdentifier</key>
 	<string>group.$(CIRRUSCOPE_BASE_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>$(CIRRUSCOPE_BUNDLE_NAME)</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>cirruscope</string>
+			</array>
+		</dict>
+	</array>
 	<key>AppStoreReviewURL</key>
 	<string>macappstore://apps.apple.com/app/id$(CIRRUSCOPE_APP_STORE_ID)?action=write-review</string>
 	<key>ApplicationName</key>
