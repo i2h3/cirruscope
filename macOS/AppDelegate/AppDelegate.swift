@@ -87,6 +87,44 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    func application(_: NSApplication, open urls: [URL]) {
+        for url in urls {
+            openWidgetTap(url)
+        }
+    }
+
+    /// `openWidgetTap(_:)` opens what a tap on the conversations widget asked for, bringing a window already showing Talk to the front and navigating it to what was tapped.
+    ///
+    /// The address is resolved by `WidgetTapRoute` against the connected server, so nothing is loaded that the server did not name. While nobody is signed in there is no server to resolve against, and the sign-in window is what the tap gets instead.
+    func openWidgetTap(_ url: URL) -> Bool {
+        guard url.scheme == ConversationWebRoute.deepLinkScheme else {
+            return false
+        }
+
+        guard let serverAddress = AccountStore.shared.serverAddress, let request = WidgetTapRoute.request(for: url, serverAddress: serverAddress) else {
+            logger.notice("A widget tap arrived while no account is connected; bringing the sign-in window forward")
+            presentSignInWindow()
+            NSApp.activate()
+            return true
+        }
+
+        logger.notice("Opening a widget tap")
+
+        // A window already showing Talk takes the tap itself, rather than a second window opening beside it.
+        if case let .page(target) = request, let existing = windowControllers.first(where: { ($0.contentViewController as? WebViewController)?.currentApp?.id == ConversationWebRoute.appID }), let webViewController = existing.contentViewController as? WebViewController {
+            webViewController.load(target.url)
+            existing.window?.makeKeyAndOrderFront(nil)
+            NSApp.activate()
+            return true
+        }
+
+        // Anything else — Talk when no window shows it, or a tap that arrived before any window existed — goes through
+        // the same opener a Spotlight selection and a tapped notification use, which latches the request on a cold launch.
+        EntityOpening.shared.open(request)
+        NSApp.activate()
+        return true
+    }
+
     func applicationDockMenu(_: NSApplication) -> NSMenu? {
         let apps = AccountStore.shared.serverApps
 
