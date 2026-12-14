@@ -71,7 +71,8 @@ enum LatestMessages {
 
         do {
             let messages = try await server.messages(ofConversation: token, limit: messageLimit)
-            let rows = messages.map(ConversationMessageRow.init)
+            // A reaction lands in the history as a system message whose text is the emoji, and the widget does not draw those as messages.
+            let rows = messages.filter { Self.isReaction(systemMessage: $0.systemMessage) == false }.map(ConversationMessageRow.init)
 
             logger.notice("Fetched \(messages.count, privacy: .public) message(s) of conversation \(token, privacy: .public) in \(Self.milliseconds(since: started), privacy: .public) ms (\(reason))")
 
@@ -94,6 +95,11 @@ enum LatestMessages {
             logger.notice("Could not fetch the messages of conversation \(token, privacy: .public) after \(Self.milliseconds(since: started), privacy: .public) ms (\(reason)): \(error.localizedDescription)")
             return .unreachable
         }
+    }
+
+    /// `isReaction(systemMessage:)` is whether a system message records an emoji reaction rather than announces something: Talk writes `reaction`, `reaction_deleted` and `reaction_revoked` into the history, each carrying the emoji as its message text, and none of them belongs in the widget's list.
+    static func isReaction(systemMessage: String) -> Bool {
+        systemMessage.hasPrefix("reaction")
     }
 
     /// `milliseconds(since:)` is how long ago `start` was, in whole milliseconds, for the duration every line above carries.
