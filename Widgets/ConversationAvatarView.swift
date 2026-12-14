@@ -29,7 +29,7 @@ struct ConversationAvatarView: View {
     @Environment(\.widgetRenderingMode)
     private var renderingMode
 
-    /// `badgeDiameter` is the badge's size.
+    /// `badgeDiameter` is the badge's height and minimum width: a one-digit count fills it as a circle, a longer count grows past it in width alone.
     private var badgeDiameter: CGFloat {
         diameter / 1.6
     }
@@ -109,34 +109,37 @@ struct ConversationAvatarView: View {
         }
     }
 
-    /// `badge` is the unread marker on the circle's corner: an @ for a mention, the unread count otherwise.
+    /// `badge` is the unread marker on the circle's corner: an @ for a mention, the unread count otherwise. The number drives the width and is never truncated, so a two-digit count and up grows into a pill at the same font size instead of shrinking to fit a fixed circle.
     private var badge: some View {
-        ZStack {
-            // On a tinted fill the badge and the circle both flatten to the same white and merge where they overlap.
-            // Clearing a ring of the circle beneath the badge restores the separation the drawn ring gives in full colour.
-            if isTemplated {
-                Circle()
-                    .frame(width: badgeDiameter + 4, height: badgeDiameter + 4)
-                    .blendMode(.destinationOut)
-            }
-
-            Circle()
-                .fill(isTemplated ? Color.white : style.accent)
-                .overlay {
-                    if !isTemplated {
-                        Circle().strokeBorder(style.cardBackground, lineWidth: 1)
+        Text(verbatim: row.hasUnreadMention ? "@" : "\(row.unreadCount)")
+            .font(.system(size: 8, weight: .heavy))
+            .foregroundStyle(.white)
+            // The badge sits in an overlay that is proposed only the avatar's width, so without a fixed horizontal
+            // size a three-digit count would be truncated with an ellipsis instead of widening the pill.
+            .fixedSize(horizontal: true, vertical: false)
+            .lineLimit(1)
+            // As with the monogram, the glyph is punched out of a tinted badge rather than drawn white on white.
+            .blendMode(isTemplated ? .destinationOut : .normal)
+            .padding(.horizontal, 3)
+            .frame(minWidth: badgeDiameter, minHeight: badgeDiameter)
+            .background {
+                ZStack {
+                    // On a tinted fill the badge and the circle both flatten to the same white and merge where they overlap.
+                    // Clearing a ring of the circle beneath the badge restores the separation the drawn ring gives in full colour.
+                    if isTemplated {
+                        Capsule()
+                            .padding(-2)
+                            .blendMode(.destinationOut)
                     }
+
+                    Capsule()
+                        .fill(isTemplated ? Color.white : style.accent)
                 }
-                .overlay {
-                    Text(verbatim: row.hasUnreadMention ? "@" : "\(row.unreadCount)")
-                        .font(.system(size: 8, weight: .heavy))
-                        .foregroundStyle(.white)
-                        .minimumScaleFactor(0.6)
-                        .lineLimit(1)
-                        // As with the monogram, the glyph is punched out of a tinted badge rather than drawn white on white.
-                        .blendMode(isTemplated ? .destinationOut : .normal)
+            }
+            .overlay {
+                if !isTemplated {
+                    Capsule().strokeBorder(style.cardBackground, lineWidth: 1)
                 }
-                .frame(width: badgeDiameter, height: badgeDiameter)
-        }
+            }
     }
 }
