@@ -7,7 +7,7 @@ import os
 
 /// `SelectableConversationQuery` supplies `SelectableConversation` values to the widget's configuration picker: it enumerates the Talk conversations of the connected account, resolves tokens back to values, and matches them by name.
 ///
-/// The conversations come from a fresh fetch of the server's full list, falling back to the saved feed when the server cannot be reached, because the picker runs in the widget extension, where the app's own store is not compiled, and a picker over an empty list is a picker the user cannot use. The list is most recently active first, the same order the conversations widget and Spotlight use.
+/// The picker's own methods — `allEntities()`, `suggestedEntities()`, `entities(matching:)` — fetch the server's full list fresh, falling back to the saved feed when the server cannot be reached, because the picker runs in the widget extension, where the app's own store is not compiled, and a picker over an empty list is a picker the user cannot use. Resolving a configured conversation (`entities(for:)`) does the opposite: the saved feed first, a fresh fetch only for a token it does not hold, so a timeline at login does not fetch the whole list once per widget instance. The list is most recently active first, the same order the conversations widget and Spotlight use.
 struct SelectableConversationQuery: EntityQuery, EntityStringQuery, EnumerableEntityQuery {
     /// `logger` records query activity under the `SelectableConversationQuery` category.
     private static let logger = Logger(for: SelectableConversationQuery.self)
@@ -28,12 +28,16 @@ struct SelectableConversationQuery: EntityQuery, EntityStringQuery, EnumerableEn
     }
 
     /// `entities(for:)` resolves each requested token back to a value, silently dropping the ones the account no longer takes part in.
+    ///
+    /// The system calls this on every timeline of every configured widget instance, so it answers from the saved feed first and fetches only when a requested token is not in it: the feed keeps just the rows the widget draws, and a configured conversation can be older than those. A fetch that fails still falls back to the feed, so a login without a network resolves what the last successful fetch saved.
     func entities(for identifiers: [SelectableConversation.ID]) async throws -> [SelectableConversation] {
-        let conversations = await Self.all()
+        var conversations = ConversationFeedStore.load()?.rows.map(SelectableConversation.init) ?? []
 
-        return identifiers.compactMap { identifier in
-            conversations.first { $0.id == identifier }
+        if identifiers.contains(where: { identifier in conversations.contains { $0.id == identifier } == false }) {
+            conversations += await Self.all()
         }
+
+        return identifiers.compactMap { identifier in conversations.first { $0.id == identifier } }
     }
 
     /// `entities(matching:)` is every conversation whose name contains `string`, case-insensitively.
