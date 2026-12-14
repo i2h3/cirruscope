@@ -16,7 +16,7 @@ struct UnreadMessagesTimelineProvider: TimelineProvider {
     private static let logger = Logger(for: UnreadMessagesTimelineProvider.self)
 
     /// `rowLimit` is how many rows the saved feed keeps, the same list the conversations widget draws.
-    private static let rowLimit = 10
+    private static let rowLimit = 8
 
     /// `placeholder(in:)` is the redacted shape WidgetKit draws before anything has been fetched, and whenever it wants the widget's outline without its content.
     func placeholder(in _: Context) -> UnreadMessagesEntry {
@@ -46,7 +46,7 @@ struct UnreadMessagesTimelineProvider: TimelineProvider {
 
     /// `content(for:)` reduces a conversation list to the totals the widget draws.
     ///
-    /// The totals come from the whole list, not the rows the feed keeps: an unread message in a conversation outside the ten most recent still counts.
+    /// The totals come from the whole list, not the rows the feed keeps: an unread message in a conversation outside the eight most recent still counts.
     private static func content(for rows: [ConversationRow]) -> UnreadMessagesEntry.Content {
         .counts(unread: rows.reduce(0) { $0 + $1.unreadCount }, mentions: rows.filter(\.hasUnreadMention).count)
     }

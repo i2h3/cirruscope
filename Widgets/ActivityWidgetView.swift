@@ -125,7 +125,7 @@ struct ActivityWidgetView: View {
     ///
     /// The medium card holds what the small one does. It is wider, which buys the time a column of its own, but it is exactly as tall, and height is what a row costs.
     private var rowCount: Int {
-        family == .systemLarge ? 10 : 3
+        family == .systemLarge ? 8 : 3
     }
 
     /// `rowLayout` is the scale this size draws its rows at.

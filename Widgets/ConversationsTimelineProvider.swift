@@ -16,7 +16,7 @@ struct ConversationsTimelineProvider: TimelineProvider {
     private static let logger = Logger(for: ConversationsTimelineProvider.self)
 
     /// `rowLimit` is how many rows the largest layout draws, and so how many are kept.
-    private static let rowLimit = 10
+    private static let rowLimit = 8
 
     /// `placeholder(in:)` is the redacted shape WidgetKit draws before anything has been fetched, and whenever it wants the widget's outline without its content.
     func placeholder(in _: Context) -> ConversationsEntry {

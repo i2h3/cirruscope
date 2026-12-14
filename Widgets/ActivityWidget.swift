@@ -86,8 +86,6 @@ extension ActivityRow {
             ActivityRow(id: 6, verb: .created, fileName: "DSC_0421.jpg", directory: "Photos/Trip", actorID: "ilse", actorName: "Ilse Brandt", additionalCount: 11, date: .now.addingTimeInterval(-7200)),
             ActivityRow(id: 7, verb: .changed, fileName: "Design Review.pdf", directory: "Design", actorID: "jos", actorName: "Jos Meijer", additionalCount: 0, date: .now.addingTimeInterval(-86400)),
             ActivityRow(id: 8, verb: .created, fileName: "brand-assets.zip", directory: "Marketing", actorID: "lena", actorName: "Lena Hoff", additionalCount: 0, date: .now.addingTimeInterval(-90000)),
-            ActivityRow(id: 9, verb: .deleted, fileName: "invoice-draft.ods", directory: "Finance/2026", actorID: "tomas", actorName: "Tomás Rivas", additionalCount: 0, date: .now.addingTimeInterval(-172_800)),
-            ActivityRow(id: 10, verb: .restored, fileName: "_draft_.md", directory: "", actorID: "anja", actorName: "Anja Kranz", additionalCount: 0, date: .now.addingTimeInterval(-259_200)),
         ]
     }
 }

@@ -18,7 +18,7 @@ struct ActivityTimelineProvider: TimelineProvider {
     private static let logger = Logger(for: ActivityTimelineProvider.self)
 
     /// `rowLimit` is how many rows the largest layout draws, and so how many are kept.
-    private static let rowLimit = 10
+    private static let rowLimit = 8
 
     /// `fetchLimit` is how many activities the server is asked for.
     private static let fetchLimit = 30

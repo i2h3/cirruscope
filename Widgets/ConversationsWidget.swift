@@ -81,8 +81,6 @@ extension ConversationRow {
             ConversationRow(conversation: ConversationTransferObject(id: "lea d000", name: "Leadership", kind: .group, lastActivity: .now.addingTimeInterval(-7200), avatarVersion: "v3"), unreadCount: 1, hasUnreadMention: true),
             ConversationRow(conversation: ConversationTransferObject(id: "hr00m000", name: "HR", kind: .group, lastActivity: .now.addingTimeInterval(-86400), avatarVersion: "v1"), unreadCount: 0, hasUnreadMention: false),
             ConversationRow(conversation: ConversationTransferObject(id: "f1nance0", name: "Finance", kind: .group, lastActivity: .now.addingTimeInterval(-90000), avatarVersion: "v1"), unreadCount: 5, hasUnreadMention: false, lastMessage: "The invoice went out this morning"),
-            ConversationRow(conversation: ConversationTransferObject(id: "it0ps000", name: "IT Ops", kind: .group, lastActivity: .now.addingTimeInterval(-172_800), avatarVersion: "v1"), unreadCount: 0, hasUnreadMention: false),
-            ConversationRow(conversation: ConversationTransferObject(id: "sale5000", name: "Sales", kind: .group, lastActivity: .now.addingTimeInterval(-259_200), avatarVersion: "v2"), unreadCount: 2, hasUnreadMention: false),
         ]
     }
 }
