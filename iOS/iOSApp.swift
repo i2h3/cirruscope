@@ -3,6 +3,7 @@
 
 import os
 import SwiftUI
+import WidgetKit
 
 /// The iOS app itself, which builds the app state from the credentials the device already holds and hands it to every window.
 @main
@@ -65,6 +66,9 @@ struct iOSApp: App {
 
                 arm()
                 store.startNotificationMonitor()
+
+                // Reading messages in the app moves the unread state without any notification arriving, which is the only other thing that asks the widgets to redraw, so they are asked on every activation too; WidgetKit spends the refreshes as it sees fit.
+                WidgetCenter.shared.reloadAllTimelines()
 
                 // Donates the persisted apps to Spotlight and refreshes the values the Shortcuts app offers for the
                 // action's parameter. There is no once-per-launch hook on this platform the way macOS has

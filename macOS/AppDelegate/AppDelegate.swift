@@ -79,6 +79,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // Keep the Dock badge fresh when the user returns to the app; does nothing while the monitor is stopped.
         NotificationMonitor.shared.refreshNow()
 
+        // Reading messages in a web window moves the unread state without any notification arriving, which is the only other thing that asks the widgets to redraw, so they are asked on every activation too; WidgetKit spends the refreshes as it sees fit.
+        WidgetCenter.shared.reloadAllTimelines()
+
         // Only an open web window is use, and it is what anchors the prompt.
         let viewController = frontmostWebWindow?.contentViewController
 
