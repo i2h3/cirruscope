@@ -64,7 +64,7 @@ enum LatestMessages {
             return .noAccount
         }
 
-        guard let server = ServerConnection.authenticated(address: account.server) else {
+        guard let server = ServerConnection.authenticated(address: account.server, session: ServerConnection.widgetSession) else {
             logger.notice("No credentials are stored for the configured account, so there is nothing to fetch (\(reason))")
             return .noAccount
         }

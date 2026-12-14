@@ -116,6 +116,6 @@ struct ConversationsTimelineProvider: TimelineProvider {
         // The account the rows were fetched as, rather than the Keychain asked again: the pictures belong to the
         // server the rows came from, and every further read is one more trip through the Keychain for an answer the
         // fetch already had.
-        await ConversationAvatars.shared.refresh(conversations: identified, accountName: account.credentials.user, on: ServerConnection.authenticated(account))
+        await ConversationAvatars.shared.refresh(conversations: identified, accountName: account.credentials.user, on: ServerConnection.authenticated(account, session: ServerConnection.widgetSession))
     }
 }

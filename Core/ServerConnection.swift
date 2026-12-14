@@ -19,25 +19,36 @@ enum ServerConnection {
     /// `logger` records connection and validation activity under the `ServerConnection` category.
     static let logger = Logger(for: ServerConnection.self)
 
+    /// `widgetSession` is the `URLSession` every widget fetch runs on, bounded to a 10-second request timeout so a refresh at login fails fast while the network is still coming up, instead of holding each placed widget for `URLSession`'s 60-second default.
+    ///
+    /// The configuration is ephemeral, like the default session Rainmaker builds, so its cache stays in memory only.
+    static let widgetSession: URLSession = {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.timeoutIntervalForRequest = 10
+        return URLSession(configuration: configuration)
+    }()
+
     /// `anonymous(address:)` builds a `Server` without credentials, used to validate reachability and to initiate Login Flow v2.
     static func anonymous(address: URL) -> Server {
         Server(address: address, userAgent: userAgent)
     }
 
     /// `authenticated(address:)` builds a `Server` carrying the credentials stored for `address`, or `nil` if none have been stored.
-    static func authenticated(address: URL) -> Server? {
+    ///
+    /// `session` is the `URLSession` the server's requests run on; it defaults to a fresh ephemeral session, Rainmaker's own default, and the widget fetches pass `widgetSession` instead.
+    static func authenticated(address: URL, session: URLSession = URLSession(configuration: .ephemeral)) -> Server? {
         guard let credentials = Keychain.credentials(for: address) else {
             return nil
         }
 
-        return Server(address: address, password: credentials.appPassword, user: credentials.user, userAgent: userAgent)
+        return Server(address: address, password: credentials.appPassword, user: credentials.user, session: session, userAgent: userAgent)
     }
 
     /// `authenticated(_:)` builds a `Server` for `account`, carrying the credentials it already holds rather than reading them from the Keychain again.
     ///
-    /// The widget extension uses it for everything a fetch does after it has resolved its account, which is what keeps a refresh to the one Keychain read that resolved it.
-    static func authenticated(_ account: ServerAccount) -> Server {
-        Server(address: account.server, password: account.credentials.appPassword, user: account.credentials.user, userAgent: userAgent)
+    /// The widget extension uses it for everything a fetch does after it has resolved its account, which is what keeps a refresh to the one Keychain read that resolved it. `session` defaults to a fresh ephemeral session, Rainmaker's own default, and the widget's avatar refreshes pass `widgetSession`.
+    static func authenticated(_ account: ServerAccount, session: URLSession = URLSession(configuration: .ephemeral)) -> Server {
+        Server(address: account.server, password: account.credentials.appPassword, user: account.credentials.user, session: session, userAgent: userAgent)
     }
 
     /// `validate(_:)` fetches `server`'s capabilities and reports whether its major version meets `InfoPlist.minimumSupportedServerMajorVersion`.
