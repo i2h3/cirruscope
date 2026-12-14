@@ -69,10 +69,13 @@ struct ConversationMessagesWidgetView: View {
                 content(style)
                     .frame(width: geometry.size.width, height: geometry.size.height, alignment: .bottomLeading)
                     .clipped()
-                    // A list longer than the card is cropped at the top, so it fades into the card's surface over one text line instead of stopping at a hard edge under the header.
-                    .overlay(alignment: .top) {
-                        LinearGradient(colors: [style.cardBackground, style.cardBackground.opacity(0)], startPoint: .top, endPoint: .bottom)
-                            .frame(height: fadeHeight)
+                    // A list longer than the card is cropped at the top, so it fades out over one text line instead of stopping at a hard edge under the header. The fade is a mask on the rows, not an overlay in the card's colour, so it reads against whatever surface sits behind the widget: the card colour in light and dark mode, the system material in translucent mode.
+                    .mask {
+                        VStack(spacing: 0) {
+                            LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom)
+                                .frame(height: fadeHeight)
+                            Color.black
+                        }
                     }
             }
 
@@ -161,7 +164,7 @@ struct ConversationMessagesWidgetView: View {
     /// `rowSpacing` is the vertical padding between two messages, the same at every size so the list keeps one rhythm.
     private let rowSpacing: CGFloat = 8
 
-    /// `fadeHeight` is how tall the gradient at the top of an overflowing list is: two lines of the rows' own font, so the fade tracks the text it fades.
+    /// `fadeHeight` is how tall the alpha fade at the top of an overflowing list is: two lines of the rows' own font, so the fade tracks the text it fades.
     private var fadeHeight: CGFloat {
         let fontSize = ConversationMessageRowView.fontSize(for: rowLayout)
 
