@@ -41,7 +41,7 @@ struct ServerAppEntityQuery: EntityQuery, EntityStringQuery, EnumerableEntityQue
             .filter { $0.name.localizedCaseInsensitiveContains(string) }
             .map(ServerAppEntity.init)
 
-        Self.logger.notice("entities(matching:): \(entities.count, privacy: .public) match(es) for query \"\(string, privacy: .public)\"")
+        Self.logger.notice("entities(matching:): \(entities.count, privacy: .public) match(es)")
         return entities
     }
 }
