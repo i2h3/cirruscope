@@ -18,7 +18,7 @@ struct UnreadMessagesWidget: Widget {
         StaticConfiguration(kind: Self.kind, provider: UnreadMessagesTimelineProvider()) { entry in
             UnreadMessagesWidgetView(entry: entry)
         }
-        .configurationDisplayName(Text("Cirruscope", comment: "The unread-messages widget's name in the gallery somebody picks widgets from. Cirruscope is the application's own name and is not translated."))
+        .configurationDisplayName(Text("Unread", comment: "The unread-messages widget's name in the gallery somebody picks widgets from. The heading is drawn in capitals, which the app applies itself, so translate this in sentence case."))
         .description(Text("Your unread Nextcloud Talk messages and mentions.", comment: "The unread-messages widget's description in the gallery somebody picks widgets from."))
         .supportedFamilies([.systemSmall])
     }

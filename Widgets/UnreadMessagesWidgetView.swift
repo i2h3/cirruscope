@@ -4,7 +4,7 @@
 import SwiftUI
 import WidgetKit
 
-/// `UnreadMessagesWidgetView` is the whole widget: the app's name as heading, and the account's unread totals under it, each number on its own line in large type with its label beneath.
+/// `UnreadMessagesWidgetView` is the whole widget: the widget's name as heading, and the account's unread totals under it, each number on its own line in large type with its label beneath.
 ///
 /// The mention total is drawn in the accent colour, because being mentioned is the more urgent of the two. The card as a whole opens Talk in the app behind the widget wherever it has counts to show.
 struct UnreadMessagesWidgetView: View {
@@ -38,7 +38,7 @@ struct UnreadMessagesWidgetView: View {
 
         return VStack(alignment: .leading, spacing: 2) {
             ActivityHeaderView(
-                title: Text("Cirruscope", comment: "The heading above the unread totals, which is the application's own name and is not translated."),
+                title: Text("Unread", comment: "The heading above the unread totals, which is the widget's own name. The heading is drawn in capitals, which the app applies itself, so translate this in sentence case."),
                 style: style,
                 isProminent: true,
                 size: 15

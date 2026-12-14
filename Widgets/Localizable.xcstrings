@@ -231,6 +231,7 @@
     },
     "Cirruscope" : {
       "comment" : "The heading above the unread totals, which is the application's own name and is not translated.\nThe unread-messages widget's name in the gallery somebody picks widgets from. Cirruscope is the application's own name and is not translated.",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1099,6 +1100,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "L’application Talk n’est pas activée sur ce serveur."
+          }
+        }
+      }
+    },
+    "Unread" : {
+      "comment" : "The heading above the unread totals, which is the widget's own name. The heading is drawn in capitals, which the app applies itself, so translate this in sentence case.\nThe unread-messages widget's name in the gallery somebody picks widgets from. The heading is drawn in capitals, which the app applies itself, so translate this in sentence case.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ungelesen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No leídos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non lus"
           }
         }
       }
