@@ -1227,6 +1227,26 @@ The difference is which registry is consulted — one that certainly describes t
 Assigning one leaves `userInfo` empty, because it is held out of band and does not survive the crossing, and an activity carrying only `CSSearchableItemActivityIdentifier` — exactly what Spotlight delivers — answers `nil`.
 Reading it would also make the same failing call.
 
+## Why does Spotlight not search the server as the person types?
+
+Because Spotlight's own result list only shows what an app donated in advance, and the one hook that does run at query time belongs to file sync, which is not this app's job.
+
+Spotlight never tells an ordinary app what is being typed.
+Everything Cirruscope shows there — server apps, notes, collectives, pages and conversations — is donated in advance and matched by Spotlight itself.
+So anything the app has not fetched cannot appear, however well the server's own search would find it.
+
+Two kinds of app code do run at query time, and neither reaches that list in a way worth building on.
+A File Provider extension can answer Spotlight's term itself (`NSFileProviderSearching`), but only on the Mac, only with files, and only with files that same extension syncs.
+Opening such a result gives a local copy of the file, not the server's page, and building it would mean duplicating the Nextcloud desktop client for one search feature.
+App Intents string queries are asked live too, but only where the system resolves a typed entity: in Shortcuts and in the parameter field of a Spotlight action, never in Spotlight's own results.
+The app's queries answer those from the local store.
+
+So the app waits until Rainmaker can reach the server's search, across every kind of result it offers rather than files alone ([i2h3/rainmaker#68](https://github.com/i2h3/rainmaker/issues/68)), and the question is revisited then.
+The likely first use is a string query that asks the server, which reaches Shortcuts and Spotlight actions on both platforms.
+
+The cost accepted is that Spotlight only finds what the app has already fetched.
+A file, a calendar event or a Talk message the app does not index can only be found with the web view's own search.
+
 ## Why is a conversation picture the app cannot draw remembered on disk?
 
 Because the alternative was asking the server about most of an account's conversations on every single launch.
