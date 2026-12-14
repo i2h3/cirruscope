@@ -109,11 +109,11 @@ struct ConversationMessagesWidgetView: View {
                 // cropped at the top. The spacing is the same between every pair, which is what makes the
                 // list read as one.
                 VStack(alignment: .leading, spacing: rowSpacing) {
+                    Spacer(minLength: 0)
+
                     ForEach(rows.reversed()) { row in
                         ConversationMessageRowView(row: row, layout: rowLayout, showsTime: showsTime, style: style)
                     }
-
-                    Spacer(minLength: 0)
                 }
                 // The design dims a stale list rather than replacing it, so the rows stay exactly where they were and
                 // only their weight changes.
