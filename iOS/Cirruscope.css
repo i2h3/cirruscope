@@ -36,19 +36,48 @@
     --cirruscope-safe-area-right: 0px;
     --cirruscope-safe-area-bottom: 0px;
     --cirruscope-safe-area-left: 0px;
+    --body-height: calc(100vh - var(--cirruscope-safe-area-top) - var(--header-height)) !important;
 }
 
 /* MARK: - Header */
 
 #header {
-    top: var(--cirruscope-safe-area-top) !important;
+    height: calc(var(--cirruscope-safe-area-top) + var(--header-height)) !important;
+    padding-top: var(--cirruscope-safe-area-top) !important;
+    top: 0 !important;
+}
+
+.unified-search-modal-root,
+#header-menu-notifications,
+#header-menu-contactsmenu,
+#header-menu-user-menu,
+#user_status-dialog {
+    top: calc(var(--cirruscope-safe-area-top) + var(--header-height)) !important;
+}
+
+/* MARK: - Assistant */
+
+#assistantTextProcessingModal .p-dialog-mask {
+    top: calc(var(--cirruscope-safe-area-top) + var(--header-height)) !important;
+}
+
+/* MARK: - Universal Search */
+
+.unified-search-modal__results {
+    padding-bottom: var(--cirruscope-safe-area-bottom) !important;
 }
 
 /* MARK: - App Content */
 
-/* The full-bleed container: it must not be inset, or the page stops reaching the edges. */
+#content,
 #content-vue {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
     top: calc(var(--cirruscope-safe-area-top) + var(--header-height)) !important;
+}
+
+.app-navigation__content {
+    height: calc(100% - var(--header-height) - var(--cirruscope-safe-area-top)) !important;
 }
 
 /* MARK: - Toasts */
@@ -66,18 +95,13 @@
 
 /* MARK: - Files App */
 
-.app-files .upload-picker {
-    inset-block-end: calc(var(--cirruscope-safe-area-bottom) + 40px);
-    inset-inline-end: 20px;
-}
-
-.app-files .files-list {
-    padding-bottom: var(--cirruscope-safe-area-bottom) !important;
+.files-list__table {
+    margin-bottom: var(--cirruscope-safe-area-bottom) !important;
 }
 
 .upload-picker {
     inset-block-end: calc(var(--default-grid-baseline) + var(--cirruscope-safe-area-bottom)) !important;
-    inset-inline-end: calc(var(--default-grid-baseline) + var(--cirruscope-safe-area-right)) !important;
+    inset-inline-end: calc(var(--default-grid-baseline) + var(--cirruscope-safe-area-bottom)) !important;
 }
 
 /*
