@@ -206,6 +206,29 @@
         }
       }
     },
+    "Category" : {
+      "comment" : "The title of the parameter picking the note category a notes-list widget instance lists.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategorie"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Categoría"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catégorie"
+          }
+        }
+      }
+    },
     "Changed" : {
       "comment" : "What happened to a file, read aloud by VoiceOver: its contents were changed. The row draws this as a glyph on the avatar's badge and writes no word for it, so this is the only form a screen reader gets.",
       "localizations" : {
@@ -391,6 +414,29 @@
         }
       }
     },
+    "It may have been deleted, or the server could not read it." : {
+      "comment" : "Sentence under the single-note widget's 'Note unavailable' headline.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Möglicherweise wurde sie gelöscht oder der Server konnte sie nicht lesen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puede que se haya eliminado o que el servidor no haya podido leerla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elle a peut-être été supprimée, ou le serveur n'a pas pu la lire."
+          }
+        }
+      }
+    },
     "It may have been deleted, or you no longer take part in it." : {
       "comment" : "Sentence under the conversation-messages widget's 'Conversation unavailable' headline.",
       "localizations" : {
@@ -529,6 +575,29 @@
         }
       }
     },
+    "Nextcloud Note" : {
+      "comment" : "The name of the note value type in the widget configuration picker.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nextcloud-Notiz"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nota de Nextcloud"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note Nextcloud"
+          }
+        }
+      }
+    },
     "Nextcloud Talk Conversation" : {
       "comment" : "The name of the conversation value type in the widget's configuration picker.",
       "localizations" : {
@@ -644,6 +713,52 @@
         }
       }
     },
+    "No note chosen" : {
+      "comment" : "Headline on the note widget when no note has been picked yet.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Notiz gewählt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha elegido ninguna nota"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune note choisie"
+          }
+        }
+      }
+    },
+    "No notes yet" : {
+      "comment" : "Headline on the notes-list widget when the configured category has no notes, a success rather than a failure.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Notizen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay notas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore de notes"
+          }
+        }
+      }
+    },
     "No unread messages" : {
       "comment" : "The unread-messages widget when the account has no unread Talk message at all.",
       "localizations" : {
@@ -686,6 +801,167 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non connecté"
+          }
+        }
+      }
+    },
+    "Note" : {
+      "comment" : "The widget's name, used both in the gallery somebody picks widgets from and as the heading above the note it shows. The heading is drawn in capitals, which the app applies itself, so translate this in sentence case.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notiz"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nota"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note"
+          }
+        }
+      }
+    },
+    "Note in Nextcloud Notes" : {
+      "comment" : "The subtitle of one note in the widget configuration picker.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notiz in Nextcloud Notes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nota en Nextcloud Notes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note dans Nextcloud Notes"
+          }
+        }
+      }
+    },
+    "Note stale" : {
+      "comment" : "Headline on the single-note widget when the newest fetch failed and only the note's metadata is cached.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notiz veraltet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nota desactualizada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note obsolète"
+          }
+        }
+      }
+    },
+    "Notes" : {
+      "comment" : "The widget's name, used both in the gallery somebody picks widgets from and as the heading above the notes it lists. The heading is drawn in capitals, which the app applies itself, so translate this in sentence case.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notizen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notes"
+          }
+        }
+      }
+    },
+    "Note unavailable" : {
+      "comment" : "Headline of the single-note widget when its configured note is gone or could not be read.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notiz nicht verfügbar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nota no disponible"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note indisponible"
+          }
+        }
+      }
+    },
+    "Notes unavailable" : {
+      "comment" : "Headline on a notes widget when the server's Notes app is switched off or too old, so there is nothing for it to show.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notizen nicht verfügbar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notas no disponibles"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notes indisponibles"
+          }
+        }
+      }
+    },
+    "Notes you write in Nextcloud Notes will show up here." : {
+      "comment" : "The sentence beneath the notes-list widget's No notes yet headline.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notizen, die du in Nextcloud Notes schreibst, erscheinen hier."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las notas que escribas en Nextcloud Notes aparecerán aquí."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les notes que tu écris dans Nextcloud Notes apparaîtront ici."
           }
         }
       }
@@ -828,6 +1104,52 @@
         }
       }
     },
+    "Show note" : {
+      "comment" : "The title of the intent configuring a single-note widget instance. It is never listed anywhere, because the intent is not discoverable.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notiz anzeigen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar nota"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher la note"
+          }
+        }
+      }
+    },
+    "Show notes" : {
+      "comment" : "The title of the intent configuring a notes-list widget instance. It is never listed anywhere, because the intent is not discoverable.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notizen anzeigen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar notas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher les notes"
+          }
+        }
+      }
+    },
     "Talk conversations you join will show up here." : {
       "comment" : "The sentence beneath the conversations widget's “No conversations yet” headline.",
       "localizations" : {
@@ -874,6 +1196,29 @@
         }
       }
     },
+    "The beginning of one of your Nextcloud Notes." : {
+      "comment" : "The widget's description in the gallery somebody picks widgets from.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Anfang einer deiner Nextcloud-Notizen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El comienzo de una de tus notas de Nextcloud."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le début d'une de tes notes Nextcloud."
+          }
+        }
+      }
+    },
     "The latest messages of one of your Nextcloud Talk conversations." : {
       "comment" : "The widget's description in the gallery somebody picks widgets from.",
       "localizations" : {
@@ -893,6 +1238,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les derniers messages de l'une de tes conversations Nextcloud Talk."
+          }
+        }
+      }
+    },
+    "The latest text is not cached; it refreshes when the server is reachable." : {
+      "comment" : "The sentence beneath the single-note widget's Note stale headline, explaining why no note text is shown after a failed refresh.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der neueste Text ist nicht zwischengespeichert; er wird aktualisiert, sobald der Server erreichbar ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El texto más reciente no está en caché; se actualizará cuando el servidor sea accesible."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le texte le plus récent n'est pas en cache ; il se mettra à jour quand le serveur sera joignable."
           }
         }
       }
@@ -989,6 +1357,52 @@
         }
       }
     },
+    "The note category the widget lists. Leave empty for all notes." : {
+      "comment" : "The description of the parameter picking the category a notes-list widget instance lists.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Notizkategorie, die das Widget auflistet. Leer lassen für alle Notizen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La categoría de notas que enumera el widget. Déjala vacía para todas las notas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La catégorie de notes que le widget liste. Laisse vide pour toutes les notes."
+          }
+        }
+      }
+    },
+    "The note whose beginning the widget shows." : {
+      "comment" : "The description of the parameter picking the note a single-note widget instance shows.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Notiz, deren Anfang das Widget zeigt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La nota cuyo comienzo muestra el widget."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La note dont le widget affiche le début."
+          }
+        }
+      }
+    },
     "The server returned a response that could not be understood." : {
       "comment" : "Error shown when the server's response was not a valid HTTP response.",
       "localizations" : {
@@ -1077,6 +1491,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "L’application Activité n’est pas activée sur ce serveur."
+          }
+        }
+      }
+    },
+    "This server does not have its Notes app switched on." : {
+      "comment" : "The sentence beneath a notes widget's Notes unavailable headline.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem Server ist die Notes-App nicht aktiviert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este servidor no tiene activada la app Notas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce serveur n'a pas l'app Notes activée."
           }
         }
       }
@@ -1192,6 +1629,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toi"
+          }
+        }
+      }
+    },
+    "Your Nextcloud Notes, most recently changed first." : {
+      "comment" : "The widget's description in the gallery somebody picks widgets from.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Nextcloud-Notizen, zuletzt geänderte zuerst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus notas de Nextcloud, las más recientes primero."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tes notes Nextcloud, les plus récentes d'abord."
           }
         }
       }
