@@ -151,6 +151,8 @@ final class AccountStore {
         ActivityFeedStore.clear()
         ConversationFeedStore.clear()
         ConversationMessagesStore.clear()
+        NoteFeedStore.clear()
+        SelectedNoteStore.clear()
         ServerNotificationLedger.shared.clear()
         ServerNotificationDispatcher.withdrawAll()
         EntityOpening.shared.discardPending()

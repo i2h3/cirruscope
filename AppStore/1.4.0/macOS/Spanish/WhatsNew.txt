@@ -1,3 +1,5 @@
 • Novedad: un widget de conversaciones que lista tus conversaciones recientes de Nextcloud Talk, muestra los mensajes sin leer y las menciones, y abre Talk en Cirruscope al tocarlo
 • Novedad: un widget de conversación que muestra los últimos mensajes de una conversación de Talk que elijas, y abre esa conversación en Cirruscope al tocarlo
 • Novedad: un widget pequeño que muestra cuántos de tus mensajes de Nextcloud Talk están sin leer y en cuántos se te ha mencionado
+• Novedad: un widget de notas que lista tus notas de Nextcloud Notes, o las de una categoría que elijas, las modificadas más recientemente primero, y abre una nota en Cirruscope al tocarla
+• Novedad: un widget de nota que muestra el principio de la nota que elijas, y abre esa nota en Cirruscope al tocarla

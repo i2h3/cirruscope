@@ -111,11 +111,7 @@ struct UnreadMessagesWidgetView: View {
 
     /// `footnote(_:)` is the dim line at the foot of the card, which only a stale entry has: it says when its totals were last true, because numbers with no date on them would simply read as current.
     private func footnote(_ style: ActivityStyle) -> Text? {
-        guard let fetchedAt = entry.fetchedAt else {
-            return nil
-        }
-
-        guard entry.isStale else {
+        guard entry.fetchedAt != nil, entry.isStale else {
             return nil
         }
 

@@ -728,7 +728,7 @@ Only a failure of any other kind keeps the previous list, for the reason given f
 
 Because the store is an unencrypted file in a container shared with an app extension, and a person's notes are the most private thing this app has any reason to touch.
 
-The app never downloads the text either: it asks the server for summaries of the notes, which leave the content of every note out.
+Apart from the single-note widget below, the app never downloads the text either: it asks the server for summaries of the notes, which leave the content of every note out.
 They are mapped into this app's own value type, and `NoteTransferObject` has no field for a body, so nothing downstream can be made to carry one by accident, and a test asserts that shape rather than a behaviour precisely so it fails the day somebody adds one.
 
 The obvious middle ground is to leave the body out of the store but hand it to Spotlight as `textContent`, so a note could be found by a phrase inside it.
@@ -738,6 +738,9 @@ Full-text search over notes is a feature worth having, and if it is built it sho
 
 What is kept is a title and a category, which is enough to find a note and open it.
 The body is fetched by the web view from the server at the moment the note is actually opened, over a connection that was going to carry it anyway.
+The single-note widget is the one surface that draws a note's beginning: it fetches the one configured note on each refresh, cuts the text to a fixed length, and renders the start of it verbatim.
+Cirruscope itself saves only that note's summary (title, category, flags and dates), never its text, to the App Group container, but the rendered card is kept by the system in WidgetKit's store outside the App Group, so the beginning of the note does sit on disk for as long as the card shows it.
+After one failed refresh, a laptop offline for instance, the card drops the text and shows the stale state instead.
 
 What remains is that every refresh lists every note rather than only those that changed, because the store keeps no record of when it last asked; the listing carries no text, so that costs a list of titles rather than the account's notes.
 

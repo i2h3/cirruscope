@@ -13,5 +13,7 @@ struct WidgetsBundle: WidgetBundle {
         ConversationsWidget()
         ConversationMessagesWidget()
         UnreadMessagesWidget()
+        NoteWidget()
+        NoteListWidget()
     }
 }
