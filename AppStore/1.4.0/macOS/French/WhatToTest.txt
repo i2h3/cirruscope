@@ -1,1 +1,27 @@
+MISE À JOUR D’ABORD
 
+Installe-la par-dessus une 1.3.0 où tu es connecté. Tu devrais rester connecté, avec tes raccourcis clavier et tes réglages d’apparence intacts.
+
+NOUVEAUTÉS
+
+- Clic droit sur le bureau > Modifier les widgets…, puis ajoute « Conversations » (app Talk requise sur ton serveur) : tes conversations Talk récentes avec avatars, pastilles de messages non lus et @ pour les mentions. Toucher le widget ouvre Talk dans Cirruscope, toucher une conversation ouvre celle-ci.
+- Ajoute « Conversation » et choisis une conversation Talk : ses derniers messages, le plus récent en bas, et toucher le widget ouvre cette conversation dans Cirruscope. Tant que tu n’en as pas choisi, il affiche « Aucune conversation choisie ».
+- Ajoute le petit widget « Non lus » : combien de tes messages Talk sont non lus et dans combien de conversations tu as été mentionné.
+- Ajoute « Notes » (app Notes requise sur ton serveur) : tes notes, ou celles d’une catégorie que tu choisis, les plus récemment modifiées d’abord, et toucher le widget ouvre une note dans Cirruscope.
+- Ajoute « Note » et choisis une note : le début de cette note, et toucher le widget l’ouvre dans Cirruscope.
+- Tous les widgets se rafraîchissent à l’arrivée d’une notification Talk et quand Cirruscope devient actif. Quand le serveur est injoignable, ils affichent leur contenu grisé et daté, et te préviennent quand tu es déconnecté ou que le serveur n’a ni Talk ni Notes.
+
+AMÉLIORATIONS ET CORRECTIONS
+
+- Les widgets déjà placés n’attendent plus une minute à la connexion pendant que le réseau démarre.
+
+À VÉRIFIER AUSSI
+
+- Les widgets de toutes les tailles, aussi les grands avec beaucoup de conversations ou de notes.
+- La pastille des non lus avec des nombres à deux ou trois chiffres, et les réactions emoji qui restent hors du widget « Conversation ».
+- Désactiver puis réactiver le wifi : les widgets devraient afficher leur contenu grisé et daté plutôt que de tourner indéfiniment.
+- Toucher chaque widget : il devrait ouvrir la bonne conversation ou la bonne note dans Cirruscope.
+- Un serveur sans Talk ni Notes, et la déconnexion puis la reconnexion.
+- Le widget « Activité » fonctionne comme avant.
+
+Tes retours via TestFlight sont les bienvenus ! Merci d’indiquer la version de ton serveur Nextcloud.

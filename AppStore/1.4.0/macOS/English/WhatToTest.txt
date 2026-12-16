@@ -1,1 +1,27 @@
+UPGRADE FIRST
 
+Install over a signed-in 1.3.0. You should stay signed in, with your keyboard shortcuts and appearance settings intact.
+
+NEW
+
+- Right-click the desktop > Edit Widgets… and add “Conversations” (needs the Talk app on your server): your recently active Talk conversations with avatars, unread badges and @ for mentions. Tap the widget to open Talk in Cirruscope, a conversation to open that one.
+- Add “Conversation” and pick a Talk conversation: its latest messages, newest at the bottom, and the widget opens that conversation in Cirruscope when tapped. Until you pick one it says “No conversation chosen”.
+- Add the small “Unread” widget: how many of your Talk messages are unread and in how many conversations you were mentioned.
+- Add “Notes” (needs the Notes app on your server): your notes, or those of one category you choose, most recently changed first, opening a note in Cirruscope when tapped.
+- Add “Note” and pick a note: the beginning of that note, opening it in Cirruscope when tapped.
+- All widgets refresh when a Talk notification arrives and when Cirruscope becomes active. When the server is unreachable they dim and date their content, and they say so when you are signed out or the server has no Talk or Notes app.
+
+IMPROVED AND FIXED
+
+- Widgets already placed no longer wait a minute at sign-in while the network is still coming up.
+
+PLEASE ALSO CHECK
+
+- Widgets of every size, also the large ones with many conversations or notes.
+- The unread badge with two- and three-digit counts, and emoji reactions staying out of the “Conversation” widget.
+- Switching Wi-Fi off and on: the widgets should dim and date their content instead of spinning.
+- Tapping each widget: it should open the right conversation or note in Cirruscope.
+- A server without Talk or Notes, and signing out and back in.
+- The “Activity” widget still works as before.
+
+Feedback via TestFlight welcome! Please mention your Nextcloud server version.

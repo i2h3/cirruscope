@@ -1,1 +1,27 @@
+ACTUALIZA PRIMERO
 
+Instálala sobre la 1.3.0 con la sesión iniciada. Deberías seguir con la sesión iniciada y conservar tus atajos de teclado y tus ajustes de apariencia.
+
+NOVEDADES
+
+- Haz clic derecho en el escritorio > Editar widgets… y añade “Conversaciones” (requiere la app Talk en tu servidor): tus conversaciones de Talk recientes con avatares, globos de no leídos y @ para las menciones. Al tocar el widget se abre Talk en Cirruscope, y al tocar una conversación, esa conversación.
+- Añade “Conversación” y elige una conversación de Talk: sus últimos mensajes, el más reciente abajo, y al tocar el widget se abre esa conversación en Cirruscope. Hasta que elijas una, muestra “Ninguna conversación elegida”.
+- Añade el widget pequeño “No leídos”: cuántos de tus mensajes de Talk están sin leer y en cuántas conversaciones se te ha mencionado.
+- Añade “Notas” (requiere la app Notas en tu servidor): tus notas, o las de una categoría que elijas, las modificadas más recientemente primero, y al tocar el widget se abre una nota en Cirruscope.
+- Añade “Nota” y elige una nota: el principio de esa nota, y al tocar el widget se abre en Cirruscope.
+- Todos los widgets se actualizan al llegar una notificación de Talk y cuando Cirruscope se activa. Cuando el servidor no responde, muestran su contenido atenuado y con fecha, y avisan cuando has cerrado sesión o el servidor no tiene ni Talk ni Notas.
+
+MEJORAS Y CORRECCIONES
+
+- Los widgets ya colocados ya no esperan un minuto al iniciar sesión mientras arranca la red.
+
+REVISA TAMBIÉN
+
+- Los widgets de todos los tamaños, también los grandes con muchas conversaciones o notas.
+- El globo de no leídos con cifras de dos o tres dígitos, y las reacciones con emoji, que no aparecen en el widget “Conversación”.
+- Desactivar y volver a activar la wifi: los widgets deberían mostrar su contenido atenuado y con fecha en lugar de quedarse cargando.
+- Tocar cada widget: debería abrir la conversación o la nota correcta en Cirruscope.
+- Un servidor sin Talk ni Notas, y cerrar e iniciar sesión de nuevo.
+- El widget “Actividad” sigue funcionando como antes.
+
+¡Tus comentarios a través de TestFlight son bienvenidos! Indica la versión de tu servidor Nextcloud.

@@ -1,1 +1,27 @@
+ZUERST AKTUALISIEREN
 
+Installiere über Version 1.3.0, in der du angemeldet bist. Du solltest angemeldet bleiben, und deine Tastaturkurzbefehle und Darstellungseinstellungen sollten erhalten bleiben.
+
+NEU
+
+- Rechtsklick auf den Schreibtisch > Widgets bearbeiten … und „Unterhaltungen“ hinzufügen (braucht die App Talk auf deinem Server): deine zuletzt aktiven Talk-Unterhaltungen mit Avataren, Kennzeichen für Ungelesenes und @ für Erwähnungen. Tippe auf das Widget, um Talk in Cirruscope zu öffnen, und auf eine Unterhaltung, um diese zu öffnen.
+- „Unterhaltung“ hinzufügen und eine Talk-Unterhaltung wählen: ihre neuesten Nachrichten, die neueste unten, und beim Antippen öffnet sich diese Unterhaltung in Cirruscope. Bis du eine gewählt hast, steht dort „Keine Unterhaltung gewählt“.
+- Das kleine Widget „Ungelesen“ hinzufügen: wie viele deiner Talk-Nachrichten ungelesen sind und in wie vielen Unterhaltungen du erwähnt wurdest.
+- „Notizen“ hinzufügen (braucht die App Notes auf deinem Server): deine Notizen oder die einer von dir gewählten Kategorie, zuletzt geänderte zuerst, und beim Antippen öffnet sich eine Notiz in Cirruscope.
+- „Notiz“ hinzufügen und eine Notiz wählen: der Anfang dieser Notiz, und beim Antippen öffnet sie sich in Cirruscope.
+- Alle Widgets aktualisieren sich, wenn eine Talk-Mitteilung ankommt und wenn Cirruscope aktiviert wird. Ist der Server nicht erreichbar, zeigen sie ihren Inhalt gedimmt und mit Datum an und sagen Bescheid, wenn du abgemeldet bist oder der Server weder Talk noch Notes hat.
+
+VERBESSERT UND BEHOBEN
+
+- Bereits platzierte Widgets warten bei der Anmeldung nicht mehr eine Minute, während das Netzwerk noch hochfährt.
+
+BITTE AUCH PRÜFEN
+
+- Widgets in jeder Größe, auch die großen mit vielen Unterhaltungen oder Notizen.
+- Das Kennzeichen für Ungelesenes bei zwei- und dreistelligen Zahlen, und dass Emoji-Reaktionen nicht im Widget „Unterhaltung“ erscheinen.
+- WLAN aus- und wieder einschalten: Die Widgets sollten ihren Inhalt gedimmt und datiert anzeigen statt zu kreisen.
+- Das Antippen jedes Widgets: Es sollte die richtige Unterhaltung oder Notiz in Cirruscope öffnen.
+- Einen Server ohne Talk oder Notes, und das Ab- und wieder Anmelden.
+- Das Widget „Aktivität“ funktioniert wie bisher.
+
+Feedback über TestFlight ist herzlich willkommen! Bitte nenne dabei deine Nextcloud-Serverversion.
