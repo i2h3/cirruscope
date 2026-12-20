@@ -141,6 +141,18 @@ precedence = "override"
 SPDX-FileCopyrightText = "2026 Iva Horn"
 SPDX-License-Identifier = "MIT"
 
+# The repository's banner images shown as the social preview on GitHub: a
+# WebP render and its source document, both binary, so neither can carry an
+# inline header.
+[[annotations]]
+path = [
+    ".github/banner.af",
+    ".github/banner.webp",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Iva Horn"
+SPDX-License-Identifier = "MIT"
+
 # App Store Connect and TestFlight texts: each file is pasted verbatim into a
 # field there, so an inline header would be published along with it.
 [[annotations]]

@@ -3,10 +3,6 @@ SPDX-FileCopyrightText: 2026 Iva Horn
 SPDX-License-Identifier: MIT
 -->
 
-<div align="center">
-    <img src="Website/assets/screenshot.webp" alt="Screenshot" height="400" />
-</div>
-
 # Cirruscope
 
 [![SwiftFormat](https://github.com/i2h3/cirruscope/actions/workflows/swiftformat.yml/badge.svg)](https://github.com/i2h3/cirruscope/actions/workflows/swiftformat.yml)
@@ -16,7 +12,13 @@ SPDX-License-Identifier: MIT
 [![Website](https://github.com/i2h3/cirruscope/actions/workflows/website.yml/badge.svg)](https://github.com/i2h3/cirruscope/actions/workflows/website.yml)
 
 **This page is for developers.
-For a more general introduction, see [the official website](https://cirruscope.app).**
+For a more general introduction, see [the official website](https://cirruscope.app) or head directly to [the App Store page](https://apps.apple.com/us/app/cirruscope/id6790750584).**
+
+<div align="center">
+    <a href="https://apps.apple.com/us/app/cirruscope/id6790750584">
+        <img src=".github/banner.webp" alt="Banner" height="400" />
+    </a>
+</div>
 
 ## Quick Start
 
