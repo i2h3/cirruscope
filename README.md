@@ -18,6 +18,15 @@ SPDX-License-Identifier: MIT
 **This page is for developers.
 For a more general introduction, see [the official website](https://cirruscope.app).**
 
+## Quick Start
+
+1. Clone the repository.
+2. Sign in to Xcode with an Apple ID (**Xcode ▸ Settings ▸ Accounts**); a free Apple Developer account is enough.
+3. Copy [Local.xcconfig.example](./Local.xcconfig.example) to `Local.xcconfig` at the repository root and fill in both values, your team ID and a base bundle identifier of your own.
+   The maintainer needs no `Local.xcconfig`; see [CONTRIBUTING.md → Code Signing](./CONTRIBUTING.md#code-signing) for why everyone else does.
+4. Open `Cirruscope.xcodeproj` in Xcode 27 or newer.
+5. Run (**⌘R**).
+
 ## Contributing
 
 Contributions are welcome.
