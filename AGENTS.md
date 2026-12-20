@@ -30,7 +30,7 @@ When macOS code is wanted on iOS, relocate it and lift its platform-only side ef
 `Core/ServerConnection.swift` builds and validates servers and writes nothing, while `Cirruscope/ServerConnection+AccountStore.swift` holds the SwiftData writes that could not follow it into a folder the extension compiles.
 
 **None of this changes what the project says publicly.**
-`Website/support.html` and its translations deliberately keep their answer to "Will there be an iOS or iPadOS version?", and the App Store texts in `AppStore/` describe the Mac app alone.
+`Website/support.html` and its translations deliberately keep their answer to "Will there be an iOS or iPadOS version?", and the App Store listing texts in `AppStore/macOS/` describe the Mac app alone, while `AppStore/iOS/` holds the iOS app's TestFlight texts.
 
 ## Repository Structure
 
@@ -89,9 +89,10 @@ The root holds `Cirruscope.xcconfig`, the only file that names a team, `Cirrusco
 
 **`AppStore/`** holds the App Store Connect and TestFlight texts, one file per field at `AppStore/<marketing version>/<platform>/<language>/<field>.txt`.
 `<marketing version>` is the `MARKETING_VERSION` the texts were or will be submitted with, its folder a draft until a git tag of the same name exists and afterwards a record of what was published, not edited.
-`<platform>` is `macOS` alone until an iOS release is planned, and `<language>` is App Store Connect's own English name for the localization (`English`, `German`, `French`, `Spanish`), not a locale code.
+`<platform>` is `macOS` or `iOS` — TestFlight reviews and their "What to Test" notes are per platform, so the macOS and iOS builds of one build number are submitted separately, each with its own texts — and `<language>` is App Store Connect's own English name for the localization (`English`, `German`, `French`, `Spanish`), not a locale code.
 The fields are `Description.txt` (the description, also TestFlight's Beta App Description), `WhatsNew.txt` ("What's New in This Version"), `Keywords.txt` (comma-separated), `Subtitle.txt` (below the app's name) and `WhatToTest.txt` (TestFlight's "What to Test", the latest build's text, earlier ones in git history), limited to 4000, 4000, 100, 30 and 4000 characters, counted without the trailing newline every file ends with.
 A field without a file is one whose text was never recorded, as 1.1.0's "What to Test" was not.
+An `iOS/` folder holds the TestFlight texts alone, since the iOS app has no App Store listing; the listing texts stay `macOS/`-only until an iOS release is planned.
 They are pasted verbatim, so their line breaks are part of the text and neither the one-sentence-per-line rule nor an inline SPDX header applies (`REUSE.toml` covers `AppStore/**`).
 
 `DECISIONS.md` is the design-decisions FAQ; see "Design Decisions".
@@ -229,7 +230,8 @@ The host apps open the real store during every run, and under the shipping base 
   When that version's folder does not exist yet, create it: copy `Description.txt`, `Keywords.txt` and `Subtitle.txt` of the newest version, which carry over until something changes them, and start `WhatsNew.txt` afresh.
   If `MARKETING_VERSION` names a version already tagged, it has been published and its folder is not edited; the line waits until the version is raised.
   `Description.txt`, like the website's feature copy, changes when a capability changes shape, not when it grows.
-  Changes only iOS, a test or the documentation sees add nothing there.
+  A change only an iOS tester would notice updates `AppStore/<MARKETING_VERSION>/iOS/<language>/WhatToTest.txt` in the same change, one file per language.
+  Changes only a test or the documentation sees add nothing there.
 
 ## Design Decisions
 
@@ -281,6 +283,7 @@ A clean run cannot tell whether a translation reads well, so for every string a 
 The texts in `AppStore/` are localized into App Store Connect's own list of the app's localizations, outside the String Catalogs.
 
 - English is the source of truth: a change to an English file reaches the same file of every language in the same change, and each language folder holds the same set of files as `English/`.
+- Each platform is localized on its own: App Store Connect reviews each platform separately, so each version's folder holds one subfolder per platform, and the same file can differ between them.
 - They address the reader informally (the published 1.1.0 French "vous" stays).
 - A UI label they quote is the app's own localized label word for word, as is a system label in Apple's localization of macOS, and a macOS feature is named by Apple's own term in that language (Mitteilungszentrale, centre de notifications, Centro de notificaciones) rather than the website's, which is wrong in places.
 - Write the Spanish for Spain in a way that also reads naturally in Latin America, keep the English well below each limit since translations run longer, and use no emoji, which App Store Connect rejects.

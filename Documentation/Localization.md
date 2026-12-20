@@ -167,6 +167,7 @@ The two predicates that tell the cases apart, `ToolKitDatabase` for the `locale:
 
 The texts in `AppStore/` are localized outside the String Catalogs and outside the project's `localizations`.
 Their languages are App Store Connect's localizations of the app, English, German, French and Spanish, which match the app's own today but are a list of their own.
+Each version's folder holds one subfolder per platform, localized on its own, since App Store Connect reviews each platform separately and takes a "What to Test" per platform build; the `iOS/` subfolder holds the TestFlight texts alone for now.
 Their layout and field limits are in AGENTS.md → Repository Structure, when they change is in AGENTS.md → Documentation Instructions, and why they are in the repository is [DECISIONS.md → "Why are the App Store texts kept in the repository, one folder per version?"](../DECISIONS.md#why-are-the-app-store-texts-kept-in-the-repository-one-folder-per-version).
 
 Background to the rules in AGENTS.md → App Store texts:

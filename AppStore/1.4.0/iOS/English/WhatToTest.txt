@@ -1,0 +1,30 @@
+FIRST BUILD FOR TESTERS
+
+This is the first iOS build handed out at all, so there is nothing to compare it with: install it, sign in with your Nextcloud server address, and try everything.
+The area that most needs your eyes is the web interface Cirruscope loads into its web view and restyles with its own injected CSS.
+
+NEW IN THIS BUILD
+
+- Widgets: long-press the Home Screen and add “Activity”, “Conversations”, “Conversation”, “Unread”, “Notes” or “Note” from the widget gallery. “Conversation” and “Note” let you pick a conversation or note when added, and tapping a widget opens it in Cirruscope. The Talk widgets need the Talk app on your server, the Notes widgets the Notes app.
+- A launch screen while the app opens.
+- When a page fails to load, an overlay says “Server unreachable” and offers “Retry”, instead of leaving a blank screen.
+- A “Reset app” switch in the iOS Settings app (Settings > Apps > Cirruscope) that resets the app the next time it opens, then turns itself off.
+
+PLEASE ESPECIALLY CHECK THE WEB INTERFACE
+
+The app loads your Nextcloud into a web view and restyles the page with injected CSS. In every Nextcloud app you use, check:
+- The Nextcloud header, and everything opening from it — search, notifications, contacts, user menu — sits below the status bar, clear of the notch or Dynamic Island, and stays put in portrait and landscape.
+- Content, modals, dialogs and toast messages are not hidden behind the header, the app's own bar above the page, or the home indicator.
+- In Files, the file list reaches down to the home indicator, the upload button sits above it, and the action to open a file locally is gone — it can never work on iOS.
+- In Talk, the conversation header does not wrap, and the message input sits above the home indicator.
+- The app navigation opens with a swipe from the left screen edge; its toggle button in the page is hidden.
+- All of the above in light and dark mode, on a device with a notch and on one without, in portrait and landscape.
+
+PLEASE ALSO CHECK
+
+- Signing in and out, also with an address that has no server behind it.
+- Widgets in every size the gallery offers; switching Wi-Fi off and on, so they dim and date their content; tapping each widget, which should open the right conversation or note in Cirruscope.
+- A server without Talk or Notes, and different Nextcloud server versions.
+- The “Reset app” switch: after enabling it and reopening the app, the app should start fresh and ask for your server address again.
+
+Feedback via TestFlight welcome! Please mention your Nextcloud server version.

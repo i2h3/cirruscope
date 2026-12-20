@@ -1,0 +1,30 @@
+ERSTER BUILD FÜR TESTER
+
+Das ist der erste iOS-Build, der überhaupt an Tester geht, also gibt es nichts, womit du ihn vergleichen könntest: installieren, mit deiner Nextcloud-Serveradresse anmelden, alles ausprobieren.
+Der Bereich, der deine Augen am meisten braucht, ist die Web-Oberfläche, die Cirruscope in seine Webansicht lädt und mit eigenem injiziertem CSS umgestaltet.
+
+NEU IN DIESEM BUILD
+
+- Widgets: lange auf den Home-Bildschirm drücken und „Aktivität“, „Unterhaltungen“, „Unterhaltung“, „Ungelesen“, „Notizen“ oder „Notiz“ aus der Widget-Galerie hinzufügen. „Unterhaltung“ und „Notiz“ fragen beim Hinzufügen nach einer Unterhaltung bzw. Notiz, und das Antippen eines Widgets öffnet es in Cirruscope. Die Talk-Widgets brauchen die App Talk auf deinem Server, die Notizen-Widgets die App Notes.
+- Ein Launch-Bildschirm, während die App öffnet.
+- Wenn eine Seite nicht lädt, zeigt eine Einblendung „Server nicht erreichbar“ und bietet „Erneut versuchen“, statt einen leeren Bildschirm zu lassen.
+- Ein Schalter „App zurücksetzen“ in der Einstellungen-App (Einstellungen > Apps > Cirruscope), der die App beim nächsten Öffnen zurücksetzt und sich dann selbst ausschaltet.
+
+BITTE BESONDERS DIE WEB-OBERFLÄCHE PRÜFEN
+
+Die App lädt dein Nextcloud in eine Webansicht und gestaltet die Seite mit injiziertem CSS um. Prüfe in jeder Nextcloud-App, die du nutzt:
+- Die Nextcloud-Kopfzeile und alles, was sich von ihr öffnet — Suche, Mitteilungen, Kontakte, Benutzermenü — sitzt unter der Statusleiste, frei von Kerbe oder Dynamic Island, und bleibt im Hoch- und Querformat an Ort und Stelle.
+- Inhalt, Modale, Dialoge und Toast-Meldungen sind nicht hinter der Kopfzeile, der eigenen Leiste der App über der Seite oder dem Home-Indicator verborgen.
+- In Dateien reicht die Dateiliste bis zum Home-Indicator, der Upload-Knopf sitzt darüber, und die Aktion, eine Datei lokal zu öffnen, fehlt — die kann auf iOS nie funktionieren.
+- In Talk bricht die Kopfzeile der Unterhaltung nicht um, und das Nachrichtenfeld sitzt über dem Home-Indicator.
+- Die App-Navigation öffnet sich mit einem Wisch vom linken Bildschirmrand; ihr Knopf in der Seite ist ausgeblendet.
+- All das im hellen und dunklen Modus, auf einem Gerät mit Kerbe und einem ohne, im Hoch- und Querformat.
+
+BITTE AUCH PRÜFEN
+
+- Anmelden und Abmelden, auch mit einer Adresse, hinter der kein Server steht.
+- Widgets in jeder Größe, die die Galerie bietet; WLAN aus- und wieder einschalten, sodass sie ihren Inhalt gedimmt und datiert anzeigen; das Antippen jedes Widgets, das die richtige Unterhaltung oder Notiz in Cirruscope öffnen sollte.
+- Einen Server ohne Talk oder Notes, und verschiedene Nextcloud-Serverversionen.
+- Der Schalter „App zurücksetzen“: Nach dem Einschalten und erneuten Öffnen sollte die App frisch starten und wieder nach deiner Serveradresse fragen.
+
+Feedback über TestFlight ist herzlich willkommen! Bitte nenne dabei deine Nextcloud-Serverversion.

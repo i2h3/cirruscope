@@ -1,0 +1,30 @@
+PREMIER BUILD POUR LES TESTEURS
+
+C’est le premier build iOS distribué à des testeurs, donc rien à comparer : installe-le, connecte-toi avec l’adresse de ton serveur Nextcloud et essaie tout.
+La zone qui a le plus besoin de ton regard est l’interface web que Cirruscope charge dans sa vue web et qu’il restyle avec son propre CSS injecté.
+
+NOUVEAUTÉS DE CE BUILD
+
+- Widgets : touche longuement l’écran d’accueil et ajoute « Activité », « Conversations », « Conversation », « Non lus », « Notes » ou « Note » depuis la galerie de widgets. « Conversation » et « Note » te demandent de choisir une conversation ou une note à l’ajout, et toucher un widget l’ouvre dans Cirruscope. Les widgets Talk requièrent l’app Talk sur ton serveur, les widgets Notes l’app Notes.
+- Un écran de lancement pendant l’ouverture de l’app.
+- Quand une page ne charge pas, une superposition affiche « Serveur injoignable » et propose « Réessayer », au lieu de laisser un écran vide.
+- Un interrupteur « Réinitialiser l’app » dans l’app Réglages (Réglages > Apps > Cirruscope) qui réinitialise l’app à sa prochaine ouverture, puis se désactive tout seul.
+
+VÉRIFIE EN PRIORITÉ L’INTERFACE WEB
+
+L’app charge ton Nextcloud dans une vue web et restyle la page avec du CSS injecté. Dans chaque app Nextcloud que tu utilises, vérifie :
+- L’en-tête Nextcloud, et tout ce qui s’ouvre depuis lui — recherche, notifications, contacts, menu utilisateur — se trouve sous la barre d’état, dégagé de l’encoche ou du Dynamic Island, et reste en place en portrait et en paysage.
+- Le contenu, les modales, les dialogues et les messages toast ne sont pas cachés derrière l’en-tête, la barre de l’app au-dessus de la page ou l’indicateur d’accueil.
+- Dans Fichiers, la liste des fichiers descend jusqu’à l’indicateur d’accueil, le bouton d’envoi se trouve au-dessus, et l’action pour ouvrir un fichier localement a disparu — elle ne peut jamais fonctionner sur iOS.
+- Dans Talk, l’en-tête de la conversation ne passe pas à la ligne et le champ de message se trouve au-dessus de l’indicateur d’accueil.
+- La navigation de l’app s’ouvre d’un balayage depuis le bord gauche de l’écran ; son bouton dans la page est masqué.
+- Tout cela en mode clair et sombre, sur un appareil avec encoche et un sans, en portrait et en paysage.
+
+À VÉRIFIER AUSSI
+
+- La connexion et la déconnexion, aussi avec une adresse derrière laquelle il n’y a aucun serveur.
+- Les widgets de toutes les tailles proposées par la galerie ; désactiver puis réactiver le wifi, pour qu’ils affichent leur contenu grisé et daté ; toucher chaque widget, qui devrait ouvrir la bonne conversation ou la bonne note dans Cirruscope.
+- Un serveur sans Talk ni Notes, et différentes versions de serveur Nextcloud.
+- L’interrupteur « Réinitialiser l’app » : après l’avoir activé et rouvert l’app, celle-ci devrait démarrer à zéro et redemander ton adresse de serveur.
+
+Tes retours via TestFlight sont les bienvenus ! Merci d’indiquer la version de ton serveur Nextcloud.

@@ -1,0 +1,30 @@
+PRIMER BUILD PARA PROBADORES
+
+Este es el primer build de iOS que se entrega a otras personas, así que no hay nada con qué compararlo: instálalo, inicia sesión con la dirección de tu servidor Nextcloud y pruébalo todo.
+La zona que más necesita que la mires es la interfaz web que Cirruscope carga en su vista web y a la que da estilo con su propio CSS inyectado.
+
+NOVEDADES DE ESTE BUILD
+
+- Widgets: mantén pulsada la pantalla de inicio y añade “Actividad”, “Conversaciones”, “Conversación”, “No leídos”, “Notas” o “Nota” desde la galería de widgets. “Conversación” y “Nota” te piden elegir una conversación o una nota al añadirlos, y al tocar un widget se abre en Cirruscope. Los widgets de Talk requieren la app Talk en tu servidor, los de notas la app Notas.
+- Una pantalla de lanzamiento mientras se abre la app.
+- Cuando una página no carga, una superposición muestra “Servidor no disponible” y ofrece “Reintentar”, en lugar de dejar la pantalla en blanco.
+- Un interruptor “Restablecer app” en la app Ajustes (Ajustes > Apps > Cirruscope) que restablece la app la próxima vez que la abras y luego se desactiva solo.
+
+REVISA SOBRE TODO LA INTERFAZ WEB
+
+La app carga tu Nextcloud en una vista web y da estilo a la página con CSS inyectado. En cada app de Nextcloud que uses, comprueba:
+- El encabezado de Nextcloud, y todo lo que se abre desde él —búsqueda, notificaciones, contactos, menú de usuario— queda debajo de la barra de estado, libre de la muesca o la Dynamic Island, y se mantiene en vertical y horizontal.
+- El contenido, los modales, los diálogos y los mensajes toast no quedan ocultos tras el encabezado, la barra propia de la app sobre la página o el indicador de inicio.
+- En Archivos, la lista de archivos llega hasta el indicador de inicio, el botón de subida queda por encima, y la acción de abrir un archivo localmente ha desaparecido: nunca puede funcionar en iOS.
+- En Talk, el encabezado de la conversación no se parte en dos líneas y el campo de mensajes queda por encima del indicador de inicio.
+- La navegación de la app se abre con un barrido desde el borde izquierdo de la pantalla; su botón dentro de la página está oculto.
+- Todo lo anterior en modo claro y oscuro, en un dispositivo con muesca y en uno sin ella, en vertical y en horizontal.
+
+REVISA TAMBIÉN
+
+- Iniciar y cerrar sesión, también con una dirección detrás de la que no hay ningún servidor.
+- Los widgets de todos los tamaños que ofrece la galería; desactivar y volver a activar la wifi, para que muestren su contenido atenuado y con fecha; tocar cada widget, que debería abrir la conversación o la nota correcta en Cirruscope.
+- Un servidor sin Talk ni Notas, y distintas versiones del servidor Nextcloud.
+- El interruptor “Restablecer app”: tras activarlo y reabrir la app, esta debería arrancar de cero y volver a pedir tu dirección del servidor.
+
+¡Tus comentarios a través de TestFlight son bienvenidos! Indica la versión de tu servidor Nextcloud.

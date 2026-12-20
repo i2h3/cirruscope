@@ -510,6 +510,8 @@ The layout follows App Store Connect's own model rather than inventing one.
 The description, the keywords and "What's New" are fields of each version there, so each version has a folder, and a folder for a version not yet submitted is simply its draft — written while the changes it describes land, rather than reconstructed from the git log on release day.
 Languages are App Store Connect's own names for its localizations, not locale codes, so that a file maps onto a field without anyone translating `es` into whichever Spanish App Store Connect means.
 Files are named after the fields they are pasted into, for the same reason.
+A version's folder holds one subfolder per platform, because App Store Connect reviews each platform separately: the macOS and iOS builds of one build number cannot share a submission, and each is handed in with its own "What to Test".
+The `iOS/` subfolder holds the TestFlight texts alone until an iOS release is planned, since the iOS app has no App Store listing.
 
 The texts address the reader informally in every language, as the website and the app do, so the public story keeps one voice wherever it is told.
 English is the source of truth and every other language is translated from it, as with the app's String Catalogs.
