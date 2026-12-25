@@ -3,3 +3,4 @@
 • Neu: ein kleines Widget „Ungelesen“, das anzeigt, wie viele deiner Nextcloud-Talk-Nachrichten ungelesen sind und in wie vielen Unterhaltungen du erwähnt wurdest
 • Neu: ein Notizen-Widget, das deine Notizen in Nextcloud Notes auflistet, oder die einer von dir gewählten Kategorie, zuletzt geänderte zuerst, und beim Antippen eine Notiz in Cirruscope öffnet
 • Neu: ein Notiz-Widget, das den Anfang der einen von dir gewählten Notiz zeigt und beim Antippen diese Notiz in Cirruscope öffnet
+• Neu: ein Schalter „Bei der Anmeldung öffnen“ in den Einstellungen unter „Allgemein“, der Cirruscope automatisch öffnet, sobald du dich bei deinem Mac anmeldest

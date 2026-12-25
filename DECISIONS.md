@@ -1085,6 +1085,18 @@ That can produce a duplicate — the returning app's shortcut may since have bee
 They live in the same SwiftData store as the server's data, not in `UserDefaults`, because the store is what migrates and is quarantined as a whole, and a choice the user made should travel with it rather than beside it.
 Moving them out of the account is not something SwiftData can infer, so the store crosses into `SchemaV3` through an intermediate step that writes each shortcut's app identifier and the appearance choices into the store before the relationship and the account's attributes are dropped; the account itself survives the upgrade, which must not sign anybody out.
 
+## Why does the Mac app not remember whether it opens at login?
+
+Because macOS already does, and the user can change it there as well.
+System Settings lists every app that opens at login and lets the user remove it, without telling the app, so a copy kept beside the other settings would sooner or later show a switch that is on for an app that no longer opens ([#170](https://github.com/i2h3/cirruscope/issues/170)).
+The "Open at Login" switch in the General settings therefore asks macOS each time it appears and each time the app comes back to the front, and stores nothing.
+
+It is off until the user switches it on, and the app never suggests it, because what opens at login is the user's decision.
+It outlives a sign-out as the keyboard shortcuts and appearance settings do, being a choice about this Mac rather than about an account.
+
+The cost accepted is that the app does not always have the last word.
+Where macOS wants the user's approval before it opens Cirruscope at login, only System Settings can give it, so the switch goes back to off and that pane opens instead.
+
 ## Why does a refresh ask again, as it writes, whether its account is still signed in?
 
 Because a sign-out does not stop a refresh already under way, and what such a refresh brings back belongs to an account that is gone.
