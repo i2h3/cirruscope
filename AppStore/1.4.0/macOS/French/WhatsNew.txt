@@ -3,3 +3,4 @@
 • Nouveau : un petit widget « Non lus » qui indique combien de tes messages Nextcloud Talk sont non lus et dans combien de conversations tu as été mentionné
 • Nouveau : un widget Notes qui liste tes notes Nextcloud Notes, ou celles d'une catégorie que tu choisis, les plus récemment modifiées d'abord, et ouvre une note dans Cirruscope lorsque tu y touches
 • Nouveau : un widget Note qui affiche le début de la note que tu choisis, et ouvre cette note dans Cirruscope lorsque tu y touches
+• Nouveau : un interrupteur « Ouvrir avec la session » dans les réglages Général, qui ouvre automatiquement Cirruscope à chaque ouverture de session sur ton Mac
